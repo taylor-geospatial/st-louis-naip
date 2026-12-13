@@ -3,10 +3,12 @@
 title: "NAIP aerial imagery, St. Louis region"
 description: >
   USDA National Agriculture Imagery Program (NAIP) coverage of the St. Louis
-  metropolitan region: 184 Cloud-Optimized GeoTIFF DOQQs read in place from the
-  Planetary Computer's public blob store, plus one JPEG raster PMTiles basemap
-  of the whole region. Missouri was flown in 2024 at 30 cm, Illinois in 2025 at
-  60 cm; together they cover the region with no gaps.
+  metropolitan region: 184 Cloud-Optimized GeoTIFF DOQQs read in place from two
+  public hosts, plus one JPEG raster PMTiles basemap of the whole region.
+  Missouri was flown in 2024 at 30 cm, Illinois in 2025 at 60 cm; together they
+  cover the region with no gaps. Every scene is offered twice — a small RGB JPEG
+  copy for display and a four-band lossless copy carrying near-infrared — so no
+  imagery bytes are rehosted here. Only the basemap is ours.
 
 contact:
   name: "TGE Labs"
@@ -46,12 +48,25 @@ processing_notes: >
   Planetary Computer API (https://planetarycomputer.microsoft.com/api/stac/v1),
   collection `naip`, bbox -90.75,38.35,-89.95,38.95, taking the latest vintage
   available for each state: Missouri 2024 (110 DOQQs, 30 cm) and Illinois 2025
-  (74 DOQQs, 60 cm). The COGs are referenced in place, not copied: the upstream
-  blobs are anonymously readable, serve HTTP range requests, send
-  `Access-Control-Allow-Origin: *`, and report `LAYOUT=COG` with six overview
-  levels, so a hosted duplicate of 186 GiB would add nothing a client can use.
-  Item geometry, projection and band metadata are carried through from the
-  upstream STAC items; `file:size` on each asset was measured with an HTTP HEAD.
+  (74 DOQQs, 60 cm). The COGs are referenced in place, not copied, from two
+  independent public hosts. The `data` assets point at the four-band DEFLATE
+  originals on the Planetary Computer's `naip` container; the `visual` assets
+  point at the same scenes as RGB JPEG COGs in the nthh/naip mirror on Source
+  Cooperative (https://source.coop/nthh/naip), which the Portolan registry
+  turned up and which holds exactly these 184 scenes for 12.8 GiB against
+  186 GiB. Both hosts were probed on 2026-12-13: an anonymous ranged GET returns
+  206 from a scrubbed environment, both send `Access-Control-Allow-Origin: *`,
+  and both report `LAYOUT=COG` with six overview levels. The Planetary Computer
+  hrefs carry no SAS token and its container is publicly listable, so the
+  expiring-token problem that usually rules that host out does not apply here.
+  A window read over the Gateway Arch returns identical pixels (mean 117.2) from
+  either copy. Alternatives rejected: AWS `naip-analytic` and
+  `naip-visualization` are requester-pays (anonymous reads 403); the USGS
+  `prd-tnm` bucket carries no NAIP; and the USGS NAIP ImageServer is dynamic
+  only, with no tile cache and `exportTilesAllowed: false`. Item geometry,
+  projection and band metadata are carried through from the upstream STAC items;
+  `file:size` on the `data` assets was measured with an HTTP HEAD, and
+  `file:size` / `file:checksum` on the `visual` assets come from the nthh index.
   The `naip-basemap` PMTiles was built on a Slurm compute node: each DOQQ was
   resampled to a common 0.6 m RGB grid in EPSG:26915 (reading the COG
   overviews), mosaicked as a VRT with the 30 cm Missouri imagery ordered last so
