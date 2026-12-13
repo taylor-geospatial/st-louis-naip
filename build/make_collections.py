@@ -45,12 +45,21 @@ PROVIDERS = [
         "url": "https://github.com/taylor-geospatial/st-louis-naip",
     },
     {
+        "name": "nthh",
+        "roles": ["processor"],
+        "description": (
+            "Publishes the RGB JPEG Cloud-Optimized GeoTIFF mirror of NAIP on "
+            "Source Cooperative that this collection's `visual` assets point at."
+        ),
+        "url": "https://source.coop/nthh/naip",
+    },
+    {
         "name": "Microsoft Planetary Computer",
         "roles": ["processor", "host"],
         "description": (
             "Converts the USDA deliveries to Cloud-Optimized GeoTIFFs and serves "
-            "them anonymously from Azure Blob Storage. Hosts the raster bytes this "
-            "collection points at."
+            "them anonymously from Azure Blob Storage. Hosts the four-band raster "
+            "bytes this collection's `data` assets point at."
         ),
         "url": "https://planetarycomputer.microsoft.com/dataset/naip",
     },
@@ -85,13 +94,20 @@ side of the St. Louis region: {n} DOQQs at 30 cm ground sample distance,
 {gb:.1f} GiB of four-band (red, green, blue, near-infrared) Cloud-Optimized
 GeoTIFFs in NAD83 / UTM zone 15N (EPSG:26915), flown {dates}.
 
-**Nothing is copied here.** Each item's `data` asset points at the COG where the
-[Planetary Computer](https://planetarycomputer.microsoft.com/dataset/naip)
-already serves it. Those blobs are anonymously readable, answer HTTP range
-requests, send `Access-Control-Allow-Origin: *`, and carry `LAYOUT=COG` with six
-overview levels, so a browser or a `/vsicurl` reader can pull a single window
-without a token and without this catalog standing in the way. What this
-collection adds is the regional selection and the metadata.
+**Nothing is copied here.** Every item carries the same scene twice, from two
+independent public hosts, and this collection stores neither:
+
+- `visual` — RGB, YCbCr JPEG, **about 100 MB**, from the
+  [nthh/naip](https://source.coop/nthh/naip) mirror on Source Cooperative.
+  Full 30 cm resolution. **Read this one unless you need otherwise.**
+- `data` — RGB + near-infrared, DEFLATE, lossless, about 1.5 GB, from the
+  [Planetary Computer](https://planetarycomputer.microsoft.com/dataset/naip).
+  For NDVI, change detection, or anything JPEG artefacts would spoil.
+
+Both are real COGs with six overview levels, anonymously readable, answering
+HTTP range requests and sending `Access-Control-Allow-Origin: *` — no token,
+and no need for this catalog to stand in the middle. What this collection adds
+is the regional selection, the measured sizes and checksums, and the metadata.
 
 This is the Missouri half of the region. Illinois is flown in alternate years and
 lives in [naip-2025](../naip-2025/collection.json); the two together cover the
@@ -103,13 +119,19 @@ side of the St. Louis region — the Metro East — {n} DOQQs at 60 cm ground sa
 distance, {gb:.1f} GiB of four-band (red, green, blue, near-infrared)
 Cloud-Optimized GeoTIFFs in NAD83 / UTM zone 15N (EPSG:26915), flown {dates}.
 
-**Nothing is copied here.** Each item's `data` asset points at the COG where the
-[Planetary Computer](https://planetarycomputer.microsoft.com/dataset/naip)
-already serves it. Those blobs are anonymously readable, answer HTTP range
-requests, send `Access-Control-Allow-Origin: *`, and carry `LAYOUT=COG` with
-overview levels, so a browser or a `/vsicurl` reader can pull a single window
-without a token. What this collection adds is the regional selection and the
-metadata.
+**Nothing is copied here.** Every item carries the same scene twice, from two
+independent public hosts, and this collection stores neither:
+
+- `visual` — RGB, YCbCr JPEG, from the
+  [nthh/naip](https://source.coop/nthh/naip) mirror on Source Cooperative.
+  Full 60 cm resolution. **Read this one unless you need otherwise.**
+- `data` — RGB + near-infrared, DEFLATE, lossless, from the
+  [Planetary Computer](https://planetarycomputer.microsoft.com/dataset/naip).
+
+Both are real COGs with overview levels, anonymously readable, answering HTTP
+range requests and sending `Access-Control-Allow-Origin: *` — no token, and no
+need for this catalog to stand in the middle. What this collection adds is the
+regional selection, the measured sizes and checksums, and the metadata.
 
 Illinois flies NAIP at 60 cm, half the detail of the 30 cm Missouri delivery in
 [naip-2024](../naip-2024/collection.json), and a year later. The two together
@@ -130,6 +152,13 @@ def main():
     # (measured by HEAD) but no checksum: hashing 186 GiB of someone else's bytes
     # would assert a guarantee we cannot keep as they re-publish.
     thumbs = json.load(open(os.path.join(CACHE, "thumbs.json")))
+    # The same 184 scenes also exist as RGB JPEG COGs in the nthh/naip mirror on
+    # Source Cooperative — 100 MB a scene against 1.5 GB for the four-band
+    # DEFLATE originals, same pixels and same full resolution. Carry both: the
+    # lossless four-band copy as `data`, the small RGB copy as `visual`. They key
+    # on the DOQQ filename, which is identical on both hosts (verified: 184/184).
+    nthh = {os.path.basename(r["href"]): r
+            for r in json.load(open(os.path.join(CACHE, "nthh.json")))}
 
     byyear = {"2024": [], "2025": []}
     for f in items:
@@ -199,6 +228,23 @@ def main():
                                 "title": "Azure Blob, anonymous, West Europe (naipeuwest)",
                             }
                         },
+                    },
+                    "visual": {
+                        "href": nthh[os.path.basename(href)]["href"],
+                        "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+                        "title": f"NAIP {year} DOQQ {iid} ({s['res']}, RGB, JPEG)",
+                        "description": (
+                            "The same scene at the same full resolution, RGB only and "
+                            "YCbCr JPEG compressed: about 100 MB instead of 1.5 GB. "
+                            "Read this one for display or a quick look; read `data` "
+                            "for the near-infrared band or lossless pixels. Hosted on "
+                            "Source Cooperative by the nthh/naip mirror."
+                        ),
+                        "roles": ["visual", "overview"],
+                        "gsd": p["gsd"],
+                        "file:size": nthh[os.path.basename(href)]["size"],
+                        "file:checksum": nthh[os.path.basename(href)]["checksum"],
+                        "eo:bands": f["assets"]["image"]["eo:bands"][:3],
                     },
                     "thumbnail": {
                         "href": f["assets"]["thumbnail"]["href"],
@@ -271,7 +317,7 @@ def main():
             "item_assets": {
                 "data": {
                     "type": "image/tiff; application=geotiff; profile=cloud-optimized",
-                    "title": f"NAIP {year} DOQQ ({s['res']}, RGB+NIR)",
+                    "title": f"NAIP {year} DOQQ ({s['res']}, RGB+NIR, DEFLATE)",
                     "roles": ["data"],
                     "eo:bands": [
                         {"name": "Red", "common_name": "red"},
@@ -279,6 +325,16 @@ def main():
                         {"name": "Blue", "common_name": "blue"},
                         {"name": "NIR", "common_name": "nir",
                          "description": "near-infrared"},
+                    ],
+                },
+                "visual": {
+                    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+                    "title": f"NAIP {year} DOQQ ({s['res']}, RGB, JPEG)",
+                    "roles": ["visual", "overview"],
+                    "eo:bands": [
+                        {"name": "Red", "common_name": "red"},
+                        {"name": "Green", "common_name": "green"},
+                        {"name": "Blue", "common_name": "blue"},
                     ],
                 },
                 "thumbnail": {"type": "image/jpeg", "roles": ["thumbnail"]},
@@ -307,6 +363,10 @@ def main():
                 {"rel": "related", "href": "../naip-basemap/collection.json",
                  "type": "application/json",
                  "title": "The web basemap built from this imagery"},
+                {"rel": "related",
+                 "href": "https://source.coop/nthh/naip",
+                 "type": "text/html",
+                 "title": "nthh/naip: the CONUS RGB JPEG COG mirror the `visual` assets come from"},
             ] + item_links,
         }
         with open(os.path.join(cdir, "collection.json"), "w") as fh:

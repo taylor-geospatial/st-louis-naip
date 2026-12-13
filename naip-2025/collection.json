@@ -10,7 +10,7 @@
   "id": "naip-2025",
   "title": "NAIP 2025, Illinois side of the St. Louis region (60 cm)",
   "updated": "2026-12-13T20:40:00Z",
-  "description": "The 2025 National Agriculture Imagery Program flight over the Illinois\nside of the St. Louis region \u2014 the Metro East \u2014 74 DOQQs at 60 cm ground sample\ndistance, 27.2 GiB of four-band (red, green, blue, near-infrared)\nCloud-Optimized GeoTIFFs in NAD83 / UTM zone 15N (EPSG:26915), flown 2025-07-23 to 2025-09-17.\n\n**Nothing is copied here.** Each item's `data` asset points at the COG where the\n[Planetary Computer](https://planetarycomputer.microsoft.com/dataset/naip)\nalready serves it. Those blobs are anonymously readable, answer HTTP range\nrequests, send `Access-Control-Allow-Origin: *`, and carry `LAYOUT=COG` with\noverview levels, so a browser or a `/vsicurl` reader can pull a single window\nwithout a token. What this collection adds is the regional selection and the\nmetadata.\n\nIllinois flies NAIP at 60 cm, half the detail of the 30 cm Missouri delivery in\n[naip-2024](../naip-2024/collection.json), and a year later. The two together\ncover the region with no gaps. See [AGENTS.md](AGENTS.md) for how to read a\nwindow.\n\nNAIP is US public domain. Credit USDA FSA.",
+  "description": "The 2025 National Agriculture Imagery Program flight over the Illinois\nside of the St. Louis region — the Metro East — 74 DOQQs at 60 cm ground sample\ndistance, 27.2 GiB of four-band (red, green, blue, near-infrared)\nCloud-Optimized GeoTIFFs in NAD83 / UTM zone 15N (EPSG:26915), flown 2025-07-23 to 2025-09-17.\n\n**Nothing is copied here.** Every item carries the same scene twice, from two\nindependent public hosts, and this collection stores neither:\n\n- `visual` — RGB, YCbCr JPEG, from the\n  [nthh/naip](https://source.coop/nthh/naip) mirror on Source Cooperative.\n  Full 60 cm resolution. **Read this one unless you need otherwise.**\n- `data` — RGB + near-infrared, DEFLATE, lossless, from the\n  [Planetary Computer](https://planetarycomputer.microsoft.com/dataset/naip).\n\nBoth are real COGs with overview levels, anonymously readable, answering HTTP\nrange requests and sending `Access-Control-Allow-Origin: *` — no token, and no\nneed for this catalog to stand in the middle. What this collection adds is the\nregional selection, the measured sizes and checksums, and the metadata.\n\nIllinois flies NAIP at 60 cm, half the detail of the 30 cm Missouri delivery in\n[naip-2024](../naip-2024/collection.json), and a year later. The two together\ncover the region with no gaps. See [AGENTS.md](AGENTS.md) for how to read a\nwindow.\n\nNAIP is US public domain. Credit USDA FSA.",
   "keywords": [
     "NAIP",
     "aerial",
@@ -42,12 +42,20 @@
       "url": "https://github.com/taylor-geospatial/st-louis-naip"
     },
     {
+      "name": "nthh",
+      "roles": [
+        "processor"
+      ],
+      "description": "Publishes the RGB JPEG Cloud-Optimized GeoTIFF mirror of NAIP on Source Cooperative that this collection's `visual` assets point at.",
+      "url": "https://source.coop/nthh/naip"
+    },
+    {
       "name": "Microsoft Planetary Computer",
       "roles": [
         "processor",
         "host"
       ],
-      "description": "Converts the USDA deliveries to Cloud-Optimized GeoTIFFs and serves them anonymously from Azure Blob Storage. Hosts the raster bytes this collection points at.",
+      "description": "Converts the USDA deliveries to Cloud-Optimized GeoTIFFs and serves them anonymously from Azure Blob Storage. Hosts the four-band raster bytes this collection's `data` assets point at.",
       "url": "https://planetarycomputer.microsoft.com/dataset/naip"
     }
   ],
@@ -89,7 +97,7 @@
   "item_assets": {
     "data": {
       "type": "image/tiff; application=geotiff; profile=cloud-optimized",
-      "title": "NAIP 2025 DOQQ (60 cm, RGB+NIR)",
+      "title": "NAIP 2025 DOQQ (60 cm, RGB+NIR, DEFLATE)",
       "roles": [
         "data"
       ],
@@ -110,6 +118,28 @@
           "name": "NIR",
           "common_name": "nir",
           "description": "near-infrared"
+        }
+      ]
+    },
+    "visual": {
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "NAIP 2025 DOQQ (60 cm, RGB, JPEG)",
+      "roles": [
+        "visual",
+        "overview"
+      ],
+      "eo:bands": [
+        {
+          "name": "Red",
+          "common_name": "red"
+        },
+        {
+          "name": "Green",
+          "common_name": "green"
+        },
+        {
+          "name": "Blue",
+          "common_name": "blue"
         }
       ]
     },
@@ -177,6 +207,12 @@
       "href": "../naip-basemap/collection.json",
       "type": "application/json",
       "title": "The web basemap built from this imagery"
+    },
+    {
+      "rel": "related",
+      "href": "https://source.coop/nthh/naip",
+      "type": "text/html",
+      "title": "nthh/naip: the CONUS RGB JPEG COG mirror the `visual` assets come from"
     },
     {
       "rel": "item",
@@ -624,28 +660,15 @@
     }
   ],
   "assets": {
-    "thumbnail": {
-      "href": "./thumbnail.png",
-      "type": "image/png",
-      "title": "NAIP 2025, Illinois side of the St. Louis region (60 cm): preview",
-      "description": "Static preview of the whole collection extent, for catalog browsers and search results, not for analysis.",
+    "geoparquet-items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "STAC items as GeoParquet",
       "roles": [
-        "thumbnail"
+        "collection-mirror"
       ],
-      "file:size": 1131797,
-      "file:checksum": "122088348a42df76f3b4e28d685e01bb325854951b81447234d794fb46cd132f13de"
-    },
-    "overview": {
-      "href": "./overview.tif",
-      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
-      "title": "NAIP 2025, Illinois side of the St. Louis region (60 cm): 10 m overview mosaic",
-      "description": "The whole collection as one RGB Cloud-Optimized GeoTIFF at 10 m in EPSG:3857, so a client can draw the full extent without opening every scene. Downsampled from the referenced DOQQs; use the items for anything at native resolution.",
-      "roles": [
-        "visual",
-        "overview"
-      ],
-      "file:size": 18082519,
-      "file:checksum": "1220085c952bd08feeff5b94c01eea33450cf31514285339ef9736cf087c1c13aa9a"
+      "file:size": 59212,
+      "file:checksum": "1220e571c3189842100dd7e74715ae001dfc131fbcd9e7f949de2c05a27425f1acef"
     }
   }
 }

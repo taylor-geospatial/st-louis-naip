@@ -3,9 +3,12 @@
 The Missouri half of the region: 110 NAIP DOQQs flown 2024-07-02 to 2024-10-03
 at 30 cm, four bands (R, G, B, NIR), EPSG:26915, 159.1 GiB total.
 
-**No pixels live in this collection.** Every `data` href points at the
-Cloud-Optimized GeoTIFF on the Planetary Computer's public blob store, which is
-anonymously readable, range-readable and CORS-open. No SAS token is required,
+**No pixels live in this collection.** Every item points at two public COGs of
+the same scene: a `visual` RGB JPEG copy (~100 MB) on Source Cooperative from
+the [nthh/naip](https://source.coop/nthh/naip) mirror, and a `data` four-band
+lossless copy (~1.5 GB) on the Planetary Computer's public blob store. Both are
+anonymously readable, range-readable and CORS-open. **Default to `visual`**; go
+to `data` for the near-infrared band. No SAS token is required for either,
 despite what most Planetary Computer documentation says — that applies to other
 containers, not this one.
 
@@ -15,7 +18,7 @@ version:
 ```sql
 -- the DOQQ covering a point
 LOAD spatial;
-SELECT id, datetime::DATE AS flown, assets.data.href AS cog
+SELECT id, datetime::DATE AS flown, assets.visual.href AS cog
 FROM read_parquet(
   'https://data.source.coop/tge-labs/st-louis-naip/naip-2024/items.parquet')
 WHERE ST_Intersects(geometry, ST_Point(-90.1848, 38.6247));
@@ -58,8 +61,10 @@ with rasterio.open(cog) as src:          # 23767 x 18946, overviews [2,4,8,16,32
 | `proj:shape`, `proj:transform`, `proj:bbox` | Native grid of the COG |
 | `naip:year` | `"2024"` — a **string** |
 | `naip:state` | `"mo"` |
-| `assets.data.href` | The COG to read |
-| `assets.data."file:size"` | Bytes, measured by HEAD on 2026-12-13 |
+| `assets.visual.href` | RGB JPEG COG, ~100 MB — **the default read** |
+| `assets.visual."file:size"` / `"file:checksum"` | Bytes and sha256 multihash, from the nthh mirror's index |
+| `assets.data.href` | Four-band lossless COG, ~1.5 GB — for NIR or exact pixels |
+| `assets.data."file:size"` | Bytes, measured by HEAD on 2026-12-13 (no checksum: we do not hash 159 GiB of someone else's bytes) |
 
 Derived: the 159.1 GiB total and the 110 item count in the description are
 `SELECT count(*), sum(assets.data."file:size") FROM read_parquet(...)` over this

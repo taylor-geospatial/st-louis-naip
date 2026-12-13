@@ -107,6 +107,33 @@
         }
       }
     },
+    "visual": {
+      "href": "https://data.source.coop/nthh/naip/il/2025/60cm/rgb/38089/m_3808901_nw_16_060_20250826.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "NAIP 2025 DOQQ il_m_3808901_nw_16_060_20250826 (60 cm, RGB, JPEG)",
+      "description": "The same scene at the same full resolution, RGB only and YCbCr JPEG compressed: about 100 MB instead of 1.5 GB. Read this one for display or a quick look; read `data` for the near-infrared band or lossless pixels. Hosted on Source Cooperative by the nthh/naip mirror.",
+      "roles": [
+        "visual",
+        "overview"
+      ],
+      "gsd": 0.6,
+      "file:size": 21490605,
+      "file:checksum": "1220b51a95490e77fc7ac95a7850a26d5d66006b5ebdad28ef9df8dfcd7e3450ba9c",
+      "eo:bands": [
+        {
+          "name": "Red",
+          "common_name": "red"
+        },
+        {
+          "name": "Green",
+          "common_name": "green"
+        },
+        {
+          "name": "Blue",
+          "common_name": "blue"
+        }
+      ]
+    },
     "thumbnail": {
       "href": "https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38089/m_3808901_nw_16_060_20250826.200.jpg",
       "type": "image/jpeg",

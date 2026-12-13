@@ -15,18 +15,36 @@ bbox `-90.75, 38.35, -89.95, 38.95`. Three collections:
 | [`naip-2025`](naip-2025/collection.json) | Illinois (Metro East), flown 2025, 60 cm, RGB+NIR COGs | 74 | none — referenced |
 | [`naip-basemap`](naip-basemap/collection.json) | One RGB JPEG raster PMTiles, z8–z17 | — | the PMTiles |
 
-**The two imagery collections host no pixels.** Every `data` asset href points
-at the Cloud-Optimized GeoTIFF where the Microsoft Planetary Computer already
-serves it. That is deliberate: those blobs are anonymously readable, answer
-range requests, send `Access-Control-Allow-Origin: *`, and are real COGs with
-overviews, so copying 186 GiB here would give a client nothing it cannot
-already do. This catalog contributes the regional selection, the measured sizes,
-and the documentation.
+**The two imagery collections host no pixels.** Every asset href points at a COG
+someone else already serves anonymously. This catalog contributes the regional
+selection, the measured sizes and checksums, and the documentation.
 
-**No SAS token is needed.** The Planetary Computer *API* hands out short-lived
-SAS tokens for some datasets, and much published advice says to go get one. For
-this container you do not: a plain anonymous HTTPS GET works, which is why these
-hrefs are stable enough to put in a catalog.
+### Two copies of every scene — pick the right one
+
+Each item carries the same DOQQ twice, from two independent public hosts:
+
+| Asset | Roles | Bands | Compression | Size | Host |
+|---|---|---|---|---|---|
+| `visual` | `visual`, `overview` | RGB | YCbCr JPEG | **~100 MB** | `data.source.coop/nthh/naip` |
+| `data` | `data` | RGB + **NIR** | DEFLATE (lossless) | ~1.5 GB | `naipeuwest.blob.core.windows.net` |
+
+Both are full resolution (30 cm in Missouri), both are real COGs with six
+overview levels, and both return the same pixels — a window read of the Arch
+gives mean 117.2 from either. **Default to `visual`.** It is 15x smaller and
+measurably faster, and unless you need the near-infrared band or lossless
+values, it is the same picture. Reach for `data` for NDVI, change detection, or
+anything where JPEG artefacts would matter.
+
+`visual` also carries a real `file:checksum`; `data` carries only `file:size`,
+because hashing 186 GiB of someone else's bytes would assert a guarantee we
+cannot keep as they republish.
+
+**No SAS token is needed for either.** The Planetary Computer *API* hands out
+short-lived SAS tokens for some datasets, and much published advice says to go
+get one. For the `naip` container you do not: the hrefs carry no query string,
+the container is publicly listable, and an anonymous ranged GET returns `206`
+from a scrubbed environment. Both hosts answer range requests and send
+`Access-Control-Allow-Origin: *`, so a browser can read either directly.
 
 ## Picking the right collection
 
@@ -48,24 +66,24 @@ so you can locate a tile with one query instead of 110 HTTP requests. The item
 JSON remains normative.
 
 ```sql
--- Which 2024 DOQQ covers the Gateway Arch?
+-- Which 2024 DOQQ covers the Gateway Arch, and what does each copy cost?
 LOAD spatial;
 SELECT id,
-       gsd,
-       datetime::DATE                         AS flown,
-       round(assets.data."file:size" / 1e9, 2) AS gb,
-       assets.data.href                        AS cog
+       datetime::DATE                            AS flown,
+       round(assets.visual."file:size" / 1e6)    AS visual_mb,
+       round(assets.data."file:size"   / 1e6)    AS data_mb,
+       assets.visual.href                        AS read_this
 FROM read_parquet(
   'https://data.source.coop/tge-labs/st-louis-naip/naip-2024/items.parquet')
 WHERE ST_Intersects(geometry, ST_Point(-90.1848, 38.6247));
 ```
 
 ```
-mo_m_3809031_ne_15_30_20240702 | 0.3 | 2024-07-02 | 1.47 | https://naipeuwest.blob.core.windows.net/...30_20240702.tif
+mo_m_3809031_ne_15_30_20240702 | 2024-07-02 | 100 | 1469 | https://data.source.coop/nthh/naip/mo/2024/30cm/rgb/38090/m_3809031_NE_15_30_20240702.tif
 ```
 
-Note `assets.data."file:size"` — the size lives inside the `assets` struct, not
-at top level, and the colon needs the double quotes.
+Note `assets.visual."file:size"` — the size lives inside the `assets` struct,
+not at top level, and the colon needs the double quotes.
 
 Both vintages at once:
 
@@ -81,8 +99,8 @@ ORDER BY gsd;
 
 ## Read a window without downloading 1.5 GB
 
-A DOQQ is 1.2–1.7 GiB, but it is a COG: read the window you want and GDAL
-fetches only those tiles.
+A DOQQ is 100 MB (`visual`) or 1.5 GB (`data`), but both are COGs: read the
+window you want and GDAL fetches only those tiles.
 
 ```python
 import os
@@ -92,28 +110,37 @@ import rasterio
 from rasterio.warp import transform
 from rasterio.windows import from_bounds
 
-url = ("https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/"
-       "mo_030cm_2024/38090/m_3809031_NE_15_30_20240702.tif")
+# the `visual` asset: RGB, ~100 MB, same 30 cm pixels
+url = ("https://data.source.coop/nthh/naip/mo/2024/30cm/rgb/38090/"
+       "m_3809031_NE_15_30_20240702.tif")
 
 with rasterio.open(url) as src:
     print(src.crs, src.shape, src.overviews(1))
     # EPSG:26915 (23767, 18946) [2, 4, 8, 16, 32, 64]
     xs, ys = transform("EPSG:4326", src.crs, [-90.1870, -90.1826], [38.6225, 38.6269])
     win = from_bounds(min(xs), min(ys), max(xs), max(ys), src.transform)
-    rgb = src.read((1, 2, 3), window=win)   # (3, 1523, 1227) uint8
+    rgb = src.read((1, 2, 3), window=win)   # (3, 1523, 1227) uint8, mean 117.2
 ```
 
-That returns the Arch and its shadow. Band 4 is near-infrared — ask for
-`(1, 2, 3)` unless you want it, and `(4, 1, 2)` gives the classic false-colour
-vegetation composite.
+That returns the Arch and its shadow, in about a second.
+
+For the near-infrared band, swap in the item's `data` href — the four-band
+copy on Azure. There, band 4 is NIR, so `(4, 1, 2)` gives the classic
+false-colour vegetation composite:
+
+```python
+url = item["assets"]["data"]["href"]
+with rasterio.open(url) as src:
+    false_colour = src.read((4, 1, 2), window=win)
+```
 
 Same thing from the shell:
 
 ```bash
 GDAL_DISABLE_READDIR_ON_OPEN=EMPTY_DIR \
 gdal_translate -projwin_srs EPSG:4326 \
-  -projwin -90.1870 38.6269 -90.1826 38.6225 -b 1 -b 2 -b 3 \
-  /vsicurl/https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809031_NE_15_30_20240702.tif \
+  -projwin -90.1870 38.6269 -90.1826 38.6225 \
+  /vsicurl/https://data.source.coop/nthh/naip/mo/2024/30cm/rgb/38090/m_3809031_NE_15_30_20240702.tif \
   arch.tif
 ```
 
