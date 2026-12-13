@@ -622,5 +622,30 @@
       "type": "application/geo+json",
       "title": "NAIP 2025 DOQQ il_m_3809048_nw_15_060_20250724"
     }
-  ]
+  ],
+  "assets": {
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "NAIP 2025, Illinois side of the St. Louis region (60 cm): preview",
+      "description": "Static preview of the whole collection extent, for catalog browsers and search results, not for analysis.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1131797,
+      "file:checksum": "122088348a42df76f3b4e28d685e01bb325854951b81447234d794fb46cd132f13de"
+    },
+    "overview": {
+      "href": "./overview.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "NAIP 2025, Illinois side of the St. Louis region (60 cm): 10 m overview mosaic",
+      "description": "The whole collection as one RGB Cloud-Optimized GeoTIFF at 10 m in EPSG:3857, so a client can draw the full extent without opening every scene. Downsampled from the referenced DOQQs; use the items for anything at native resolution.",
+      "roles": [
+        "visual",
+        "overview"
+      ],
+      "file:size": 18082519,
+      "file:checksum": "1220085c952bd08feeff5b94c01eea33450cf31514285339ef9736cf087c1c13aa9a"
+    }
+  }
 }

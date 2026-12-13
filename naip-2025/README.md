@@ -36,163 +36,91 @@ NAIP is US public domain. Credit USDA FSA.
 
 | File | Size | Checksum |
 |------|------|----------|
-| ./items.parquet | 38.5 KB | 1220ffe8d3a9... |
+| ./thumbnail.png | 1.1 MB | 122088348a42... |
+| ./overview.tif | 17.2 MB | 1220085c952b... |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38089/m_3808901_nw_16_060_20250826.tif | 369.1 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38089/m_3808901_nw_16_060_20250826.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38089/m_3808901_sw_16_060_20250808.tif | 344.2 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38089/m_3808901_sw_16_060_20250808.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38089/m_3808909_nw_16_060_20250724.tif | 381.9 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38089/m_3808909_nw_16_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38089/m_3808909_sw_16_060_20250724.tif | 401.9 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38089/m_3808909_sw_16_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38089/m_3808917_nw_16_060_20250724.tif | 404.9 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38089/m_3808917_nw_16_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38089/m_3808917_sw_16_060_20250724.tif | 403.7 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38089/m_3808917_sw_16_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38089/m_3808925_nw_16_060_20250724.tif | 379.6 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38089/m_3808925_nw_16_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38089/m_3808925_sw_16_060_20250826.tif | 404.2 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38089/m_3808925_sw_16_060_20250826.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38089/m_3808933_nw_16_060_20250826.tif | 359.2 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38089/m_3808933_nw_16_060_20250826.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38089/m_3808933_sw_16_060_20250815.tif | 336.8 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38089/m_3808933_sw_16_060_20250815.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38089/m_3808941_nw_16_060_20250815.tif | 330.9 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38089/m_3808941_nw_16_060_20250815.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809003_ne_15_060_20250723.tif | 364.2 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809003_ne_15_060_20250723.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809003_se_15_060_20250723.tif | 352.6 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809003_se_15_060_20250723.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809004_ne_15_060_20250723.tif | 376.8 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809004_ne_15_060_20250723.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809004_nw_15_060_20250723.tif | 349.6 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809004_nw_15_060_20250723.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809004_se_15_060_20250723.tif | 358.4 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809004_se_15_060_20250723.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809004_sw_15_060_20250723.tif | 368.8 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809004_sw_15_060_20250723.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809005_ne_15_060_20250917.tif | 372.4 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809005_ne_15_060_20250917.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809005_nw_15_060_20250917.tif | 396.5 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809005_nw_15_060_20250917.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809005_sw_15_060_20250917.tif | 334.2 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809005_sw_15_060_20250917.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809006_ne_15_060_20250808.tif | 385.1 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809006_ne_15_060_20250808.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809006_nw_15_060_20250917.tif | 400.5 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809006_nw_15_060_20250917.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809006_se_15_060_20250808.tif | 354.0 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809006_se_15_060_20250808.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809006_sw_15_060_20250917.tif | 345.2 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809006_sw_15_060_20250917.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809007_ne_15_060_20250808.tif | 387.6 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809007_ne_15_060_20250808.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809007_nw_15_060_20250808.tif | 375.5 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809007_nw_15_060_20250808.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809007_se_15_060_20250808.tif | 383.5 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809007_se_15_060_20250808.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809007_sw_15_060_20250808.tif | 377.6 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809007_sw_15_060_20250808.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809008_ne_15_060_20250808.tif | 392.0 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809008_ne_15_060_20250808.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809008_nw_15_060_20250808.tif | 384.3 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809008_nw_15_060_20250808.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809008_se_15_060_20250808.tif | 369.6 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809008_se_15_060_20250808.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809008_sw_15_060_20250808.tif | 382.7 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809008_sw_15_060_20250808.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809012_ne_15_060_20250917.tif | 340.1 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809012_ne_15_060_20250917.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809012_nw_15_060_20250723.tif | 337.2 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809012_nw_15_060_20250723.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809015_ne_15_060_20250724.tif | 357.4 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809015_ne_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809015_se_15_060_20250724.tif | 368.9 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809015_se_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809016_ne_15_060_20250724.tif | 365.6 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809016_ne_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809016_nw_15_060_20250724.tif | 379.2 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809016_nw_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809016_se_15_060_20250724.tif | 360.4 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809016_se_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809016_sw_15_060_20250724.tif | 373.2 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809016_sw_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809023_ne_15_060_20250724.tif | 385.8 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809023_ne_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809023_nw_15_060_20250724.tif | 389.6 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809023_nw_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809023_se_15_060_20250724.tif | 386.1 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809023_se_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809023_sw_15_060_20250724.tif | 408.4 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809023_sw_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809024_ne_15_060_20250724.tif | 363.2 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809024_ne_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809024_nw_15_060_20250724.tif | 380.8 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809024_nw_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809024_se_15_060_20250724.tif | 388.1 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809024_se_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809024_sw_15_060_20250724.tif | 396.2 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809024_sw_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809030_se_15_060_20250724.tif | 409.1 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809030_se_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809031_ne_15_060_20250724.tif | 394.4 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809031_ne_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809031_nw_15_060_20250724.tif | 410.6 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809031_nw_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809031_se_15_060_20250724.tif | 384.0 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809031_se_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809031_sw_15_060_20250724.tif | 378.7 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809031_sw_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809032_ne_15_060_20250724.tif | 421.3 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809032_ne_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809032_nw_15_060_20250724.tif | 407.2 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809032_nw_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809032_se_15_060_20250724.tif | 401.5 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809032_se_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809032_sw_15_060_20250724.tif | 400.3 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809032_sw_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809038_ne_15_060_20250724.tif | 379.4 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809038_ne_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809038_se_15_060_20250724.tif | 354.6 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809038_se_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809038_sw_15_060_20250724.tif | 410.0 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809038_sw_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809039_ne_15_060_20250724.tif | 385.1 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809039_ne_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809039_nw_15_060_20250724.tif | 385.2 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809039_nw_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809039_se_15_060_20250724.tif | 366.1 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809039_se_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809039_sw_15_060_20250724.tif | 399.5 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809039_sw_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809040_ne_15_060_20250724.tif | 316.5 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809040_ne_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809040_nw_15_060_20250724.tif | 387.2 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809040_nw_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809040_se_15_060_20250815.tif | 330.2 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809040_se_15_060_20250815.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809040_sw_15_060_20250724.tif | 381.7 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809040_sw_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809046_ne_15_060_20250724.tif | 381.4 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809046_ne_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809046_nw_15_060_20250724.tif | 372.3 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809046_nw_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809047_ne_15_060_20250724.tif | 376.1 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809047_ne_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809047_nw_15_060_20250724.tif | 416.7 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809047_nw_15_060_20250724.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809048_ne_15_060_20250815.tif | 328.0 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809048_ne_15_060_20250815.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809048_nw_15_060_20250724.tif | 382.3 MB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809048_nw_15_060_20250724.200.jpg | - | - |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import rasterio
 
-gdf = gpd.read_parquet("./items.parquet")
-print(gdf.head())
+with rasterio.open("image.tif") as src:
+    data = src.read(1)
+    print(f"Shape: {data.shape}, CRS: {src.crs}")
 ```
 
 ## STAC Metadata

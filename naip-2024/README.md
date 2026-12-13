@@ -35,235 +35,127 @@ NAIP is US public domain. Credit USDA FSA.
 
 | File | Size | Checksum |
 |------|------|----------|
-| ./items.parquet | 46.1 KB | 1220de7469d6... |
+| ./thumbnail.png | 1.6 MB | 1220d23f7228... |
+| ./overview.tif | 28.1 MB | 122082395194... |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809002_NE_15_30_20240705.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809002_NE_15_30_20240705.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809002_SE_15_30_20240705.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809002_SE_15_30_20240705.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809003_NE_15_30_20240705.tif | 1.6 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809003_NE_15_30_20240705.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809003_NW_15_30_20240705.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809003_NW_15_30_20240705.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809003_SE_15_30_20240705.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809003_SE_15_30_20240705.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809003_SW_15_30_20240705.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809003_SW_15_30_20240705.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809004_SE_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809004_SE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809004_SW_15_30_20240702.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809004_SW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809005_NE_15_30_20240702.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809005_NE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809005_NW_15_30_20240702.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809005_NW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809005_SE_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809005_SE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809005_SW_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809005_SW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809006_NW_15_30_20240702.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809006_NW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809006_SE_15_30_20240702.tif | 1.3 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809006_SE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809006_SW_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809006_SW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809007_SE_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809007_SE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809007_SW_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809007_SW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809010_NE_15_30_20240705.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809010_NE_15_30_20240705.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809010_SE_15_30_20240806.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809010_SE_15_30_20240806.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809011_NE_15_30_20240705.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809011_NE_15_30_20240705.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809011_NW_15_30_20240705.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809011_NW_15_30_20240705.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809011_SE_15_30_20240705.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809011_SE_15_30_20240705.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809011_SW_15_30_20240705.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809011_SW_15_30_20240705.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809012_NE_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809012_NE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809012_NW_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809012_NW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809012_SE_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809012_SE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809012_SW_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809012_SW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809013_NE_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809013_NE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809013_NW_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809013_NW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809013_SE_15_30_20240702.tif | 1.3 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809013_SE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809013_SW_15_30_20240702.tif | 1.3 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809013_SW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809014_NE_15_30_20240702.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809014_NE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809014_NW_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809014_NW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809014_SE_15_30_20240702.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809014_SE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809014_SW_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809014_SW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809015_NE_15_30_20240702.tif | 1.3 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809015_NE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809015_NW_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809015_NW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809015_SE_15_30_20240702.tif | 1.3 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809015_SE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809015_SW_15_30_20240702.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809015_SW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809016_NW_15_30_20240702.tif | 1.3 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809016_NW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809016_SW_15_30_20240702.tif | 1.3 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809016_SW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809018_NE_15_30_20240806.tif | 1.6 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809018_NE_15_30_20240806.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809018_SE_15_30_20240806.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809018_SE_15_30_20240806.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809019_NE_15_30_20240702.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809019_NE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809019_NW_15_30_20240705.tif | 1.6 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809019_NW_15_30_20240705.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809019_SE_15_30_20240702.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809019_SE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809019_SW_15_30_20240705.tif | 1.6 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809019_SW_15_30_20240705.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809020_NE_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809020_NE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809020_NW_15_30_20240702.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809020_NW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809020_SE_15_30_20240702.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809020_SE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809020_SW_15_30_20240702.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809020_SW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809021_NE_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809021_NE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809021_NW_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809021_NW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809021_SE_15_30_20240702.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809021_SE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809021_SW_15_30_20240702.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809021_SW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809022_NE_15_30_20240702.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809022_NE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809022_NW_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809022_NW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809022_SE_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809022_SE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809022_SW_15_30_20240702.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809022_SW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809023_NE_15_30_20240702.tif | 1.3 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809023_NE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809023_NW_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809023_NW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809023_SE_15_30_20240702.tif | 1.3 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809023_SE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809023_SW_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809023_SW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809026_NE_15_30_20240806.tif | 1.3 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809026_NE_15_30_20240806.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809026_SE_15_30_20240806.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809026_SE_15_30_20240806.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809027_NE_15_30_20240702.tif | 1.6 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809027_NE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809027_NW_15_30_20240806.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809027_NW_15_30_20240806.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809027_SE_15_30_20240702.tif | 1.6 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809027_SE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809027_SW_15_30_20240806.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809027_SW_15_30_20240806.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809028_NE_15_30_20240702.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809028_NE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809028_NW_15_30_20240702.tif | 1.6 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809028_NW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809028_SE_15_30_20240702.tif | 1.6 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809028_SE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809028_SW_15_30_20240702.tif | 1.6 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809028_SW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809029_NE_15_30_20240702.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809029_NE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809029_NW_15_30_20240702.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809029_NW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809029_SE_15_30_20240702.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809029_SE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809029_SW_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809029_SW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809030_NE_15_30_20240702.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809030_NE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809030_NW_15_30_20240702.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809030_NW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809030_SE_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809030_SE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809030_SW_15_30_20240702.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809030_SW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809031_NE_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809031_NE_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809031_NW_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809031_NW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809031_SW_15_30_20240702.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809031_SW_15_30_20240702.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809034_NE_15_30_20241003.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809034_NE_15_30_20241003.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809034_SE_15_30_20241003.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809034_SE_15_30_20241003.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809035_NE_15_30_20240817.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809035_NE_15_30_20240817.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809035_NW_15_30_20241003.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809035_NW_15_30_20241003.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809035_SE_15_30_20240817.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809035_SE_15_30_20240817.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809035_SW_15_30_20241003.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809035_SW_15_30_20241003.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809036_NE_15_30_20241003.tif | 1.7 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809036_NE_15_30_20241003.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809036_NW_15_30_20241003.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809036_NW_15_30_20241003.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809036_SE_15_30_20241003.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809036_SE_15_30_20241003.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809036_SW_15_30_20241003.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809036_SW_15_30_20241003.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809037_NE_15_30_20240809.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809037_NE_15_30_20240809.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809037_NW_15_30_20241003.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809037_NW_15_30_20241003.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809037_SE_15_30_20240809.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809037_SE_15_30_20240809.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809037_SW_15_30_20241003.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809037_SW_15_30_20241003.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809038_NE_15_30_20240826.tif | 1.2 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809038_NE_15_30_20240826.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809038_NW_15_30_20240826.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809038_NW_15_30_20240826.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809038_SE_15_30_20240826.tif | 1.2 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809038_SE_15_30_20240826.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809038_SW_15_30_20240826.tif | 1.3 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809038_SW_15_30_20240826.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809042_NE_15_30_20240817.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809042_NE_15_30_20240817.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809043_NE_15_30_20240817.tif | 1.4 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809043_NE_15_30_20240817.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809043_NW_15_30_20240817.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809043_NW_15_30_20240817.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809044_NE_15_30_20240809.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809044_NE_15_30_20240809.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809044_NW_15_30_20240817.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809044_NW_15_30_20240817.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809045_NE_15_30_20240809.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809045_NE_15_30_20240809.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809045_NW_15_30_20240809.tif | 1.5 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809045_NW_15_30_20240809.200.jpg | - | - |
 | https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809046_NW_15_30_20240826.tif | 1.3 GB | - |
-| https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809046_NW_15_30_20240826.200.jpg | - | - |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import rasterio
 
-gdf = gpd.read_parquet("./items.parquet")
-print(gdf.head())
+with rasterio.open("image.tif") as src:
+    data = src.read(1)
+    print(f"Shape: {data.shape}, CRS: {src.crs}")
 ```
 
 ## STAC Metadata
