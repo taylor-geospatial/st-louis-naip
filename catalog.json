@@ -1,0 +1,73 @@
+{
+  "type": "Catalog",
+  "id": "st-louis-naip",
+  "stac_version": "1.1.0",
+  "description": "USDA NAIP aerial imagery covering the St. Louis metropolitan region, as cloud-optimized GeoTIFFs read in place plus a web basemap.",
+  "links": [
+    {
+      "rel": "root",
+      "href": "./catalog.json",
+      "type": "application/json",
+      "title": "NAIP aerial imagery, St. Louis region"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.usa.gov/publicdomain/label/1.0/",
+      "type": "text/html",
+      "title": "US public domain: NAIP carries no copyright; credit USDA FSA"
+    },
+    {
+      "rel": "via",
+      "href": "https://planetarycomputer.microsoft.com/dataset/naip",
+      "type": "text/html",
+      "title": "NAIP on the Microsoft Planetary Computer (hosts the referenced COGs)"
+    },
+    {
+      "rel": "related",
+      "href": "https://www.fsa.usda.gov/programs-and-services/aerial-photography/imagery-programs/naip-imagery/",
+      "type": "text/html",
+      "title": "USDA FSA: the NAIP program"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/taylor-geospatial/st-louis-naip",
+      "type": "text/html",
+      "title": "Source repository (build pipeline and metadata)"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/taylor-geospatial/st-louis-naip/issues",
+      "type": "text/html",
+      "title": "Report a problem with this catalog"
+    },
+    {
+      "rel": "child",
+      "href": "./naip-2024/collection.json",
+      "type": "application/json",
+      "title": "NAIP 2024, Missouri side of the St. Louis region (30 cm)"
+    },
+    {
+      "rel": "child",
+      "href": "./naip-2025/collection.json",
+      "type": "application/json",
+      "title": "NAIP 2025, Illinois side of the St. Louis region (60 cm)"
+    }
+  ],
+  "title": "NAIP aerial imagery, St. Louis region",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "updated": "2026-12-13T20:40:00Z"
+}

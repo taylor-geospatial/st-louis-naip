@@ -1,0 +1,19 @@
+publish:
+  public_url: https://data.source.coop/tge-labs/st-louis-naip
+push:
+  exclude:
+  - .portolan/
+  - .git/
+  - .gitignore
+  - .env
+  - .env.*
+  - build/
+  - '*.py'
+  - '*.pyc'
+  - __pycache__/
+  - .DS_Store
+  - Thumbs.db
+  - '*.log'
+  - '*.tmp'
+  - '*.bak'
+  - '*~'

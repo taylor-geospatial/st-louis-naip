@@ -1,0 +1,841 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/eo/v2.0.0/schema.json"
+  ],
+  "id": "naip-2024",
+  "title": "NAIP 2024, Missouri side of the St. Louis region (30 cm)",
+  "updated": "2026-12-13T20:40:00Z",
+  "description": "The 2024 National Agriculture Imagery Program flight over the Missouri\nside of the St. Louis region: 110 DOQQs at 30 cm ground sample distance,\n159.1 GiB of four-band (red, green, blue, near-infrared) Cloud-Optimized\nGeoTIFFs in NAD83 / UTM zone 15N (EPSG:26915), flown 2024-07-02 to 2024-10-03.\n\n**Nothing is copied here.** Each item's `data` asset points at the COG where the\n[Planetary Computer](https://planetarycomputer.microsoft.com/dataset/naip)\nalready serves it. Those blobs are anonymously readable, answer HTTP range\nrequests, send `Access-Control-Allow-Origin: *`, and carry `LAYOUT=COG` with six\noverview levels, so a browser or a `/vsicurl` reader can pull a single window\nwithout a token and without this catalog standing in the way. What this\ncollection adds is the regional selection and the metadata.\n\nThis is the Missouri half of the region. Illinois is flown in alternate years and\nlives in [naip-2025](../naip-2025/collection.json); the two together cover the\nregion with no gaps. See [AGENTS.md](AGENTS.md) for how to read a window.\n\nNAIP is US public domain. Credit USDA FSA.",
+  "keywords": [
+    "NAIP",
+    "aerial",
+    "imagery",
+    "orthophoto",
+    "COG",
+    "Missouri",
+    "St. Louis",
+    "USDA",
+    "public domain"
+  ],
+  "license": "other",
+  "providers": [
+    {
+      "name": "USDA Farm Production and Conservation Business Center (FPAC-BC)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "description": "Acquires NAIP through the Aerial Photography Field Office. US federal work, released into the public domain.",
+      "url": "https://www.fsa.usda.gov/programs-and-services/aerial-photography/imagery-programs/naip-imagery/"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "processor"
+      ],
+      "description": "Selected the DOQQs covering the St. Louis region, measured them, and wrote this metadata. Hosts no raster bytes for this collection.",
+      "url": "https://github.com/taylor-geospatial/st-louis-naip"
+    },
+    {
+      "name": "Microsoft Planetary Computer",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "description": "Converts the USDA deliveries to Cloud-Optimized GeoTIFFs and serves them anonymously from Azure Blob Storage. Hosts the raster bytes this collection points at.",
+      "url": "https://planetarycomputer.microsoft.com/dataset/naip"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.814563,
+          38.310974,
+          -90.059784,
+          39.001534
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2024-07-02T00:00:00Z",
+          "2024-10-03T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "summaries": {
+    "gsd": [
+      0.3
+    ],
+    "proj:code": [
+      "EPSG:26915"
+    ],
+    "naip:year": [
+      "2024"
+    ],
+    "naip:state": [
+      "mo"
+    ]
+  },
+  "item_assets": {
+    "data": {
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "NAIP 2024 DOQQ (30 cm, RGB+NIR)",
+      "roles": [
+        "data"
+      ],
+      "eo:bands": [
+        {
+          "name": "Red",
+          "common_name": "red"
+        },
+        {
+          "name": "Green",
+          "common_name": "green"
+        },
+        {
+          "name": "Blue",
+          "common_name": "blue"
+        },
+        {
+          "name": "NIR",
+          "common_name": "nir",
+          "description": "near-infrared"
+        }
+      ]
+    },
+    "thumbnail": {
+      "type": "image/jpeg",
+      "roles": [
+        "thumbnail"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "./collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "NAIP 2024, Missouri side of the St. Louis region (30 cm): README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "NAIP 2024, Missouri side of the St. Louis region (30 cm): agent guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.usa.gov/publicdomain/label/1.0/",
+      "type": "text/html",
+      "title": "US public domain: NAIP carries no copyright; credit USDA FSA"
+    },
+    {
+      "rel": "via",
+      "href": "https://planetarycomputer.microsoft.com/dataset/naip",
+      "type": "text/html",
+      "title": "NAIP on the Microsoft Planetary Computer (hosts these COGs)"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip",
+      "type": "application/json",
+      "title": "Upstream STAC collection for NAIP"
+    },
+    {
+      "rel": "related",
+      "href": "https://www.fsa.usda.gov/programs-and-services/aerial-photography/imagery-programs/naip-imagery/",
+      "type": "text/html",
+      "title": "USDA FSA: the NAIP program"
+    },
+    {
+      "rel": "related",
+      "href": "../naip-basemap/collection.json",
+      "type": "application/json",
+      "title": "The web basemap built from this imagery"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809002_ne_15_30_20240705/mo_m_3809002_ne_15_30_20240705.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809002_ne_15_30_20240705"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809002_se_15_30_20240705/mo_m_3809002_se_15_30_20240705.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809002_se_15_30_20240705"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809003_ne_15_30_20240705/mo_m_3809003_ne_15_30_20240705.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809003_ne_15_30_20240705"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809003_nw_15_30_20240705/mo_m_3809003_nw_15_30_20240705.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809003_nw_15_30_20240705"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809003_se_15_30_20240705/mo_m_3809003_se_15_30_20240705.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809003_se_15_30_20240705"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809003_sw_15_30_20240705/mo_m_3809003_sw_15_30_20240705.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809003_sw_15_30_20240705"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809004_se_15_30_20240702/mo_m_3809004_se_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809004_se_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809004_sw_15_30_20240702/mo_m_3809004_sw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809004_sw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809005_ne_15_30_20240702/mo_m_3809005_ne_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809005_ne_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809005_nw_15_30_20240702/mo_m_3809005_nw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809005_nw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809005_se_15_30_20240702/mo_m_3809005_se_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809005_se_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809005_sw_15_30_20240702/mo_m_3809005_sw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809005_sw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809006_nw_15_30_20240702/mo_m_3809006_nw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809006_nw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809006_se_15_30_20240702/mo_m_3809006_se_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809006_se_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809006_sw_15_30_20240702/mo_m_3809006_sw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809006_sw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809007_se_15_30_20240702/mo_m_3809007_se_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809007_se_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809007_sw_15_30_20240702/mo_m_3809007_sw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809007_sw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809010_ne_15_30_20240705/mo_m_3809010_ne_15_30_20240705.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809010_ne_15_30_20240705"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809010_se_15_30_20240806/mo_m_3809010_se_15_30_20240806.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809010_se_15_30_20240806"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809011_ne_15_30_20240705/mo_m_3809011_ne_15_30_20240705.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809011_ne_15_30_20240705"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809011_nw_15_30_20240705/mo_m_3809011_nw_15_30_20240705.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809011_nw_15_30_20240705"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809011_se_15_30_20240705/mo_m_3809011_se_15_30_20240705.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809011_se_15_30_20240705"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809011_sw_15_30_20240705/mo_m_3809011_sw_15_30_20240705.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809011_sw_15_30_20240705"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809012_ne_15_30_20240702/mo_m_3809012_ne_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809012_ne_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809012_nw_15_30_20240702/mo_m_3809012_nw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809012_nw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809012_se_15_30_20240702/mo_m_3809012_se_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809012_se_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809012_sw_15_30_20240702/mo_m_3809012_sw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809012_sw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809013_ne_15_30_20240702/mo_m_3809013_ne_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809013_ne_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809013_nw_15_30_20240702/mo_m_3809013_nw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809013_nw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809013_se_15_30_20240702/mo_m_3809013_se_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809013_se_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809013_sw_15_30_20240702/mo_m_3809013_sw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809013_sw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809014_ne_15_30_20240702/mo_m_3809014_ne_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809014_ne_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809014_nw_15_30_20240702/mo_m_3809014_nw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809014_nw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809014_se_15_30_20240702/mo_m_3809014_se_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809014_se_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809014_sw_15_30_20240702/mo_m_3809014_sw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809014_sw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809015_ne_15_30_20240702/mo_m_3809015_ne_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809015_ne_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809015_nw_15_30_20240702/mo_m_3809015_nw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809015_nw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809015_se_15_30_20240702/mo_m_3809015_se_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809015_se_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809015_sw_15_30_20240702/mo_m_3809015_sw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809015_sw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809016_nw_15_30_20240702/mo_m_3809016_nw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809016_nw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809016_sw_15_30_20240702/mo_m_3809016_sw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809016_sw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809018_ne_15_30_20240806/mo_m_3809018_ne_15_30_20240806.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809018_ne_15_30_20240806"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809018_se_15_30_20240806/mo_m_3809018_se_15_30_20240806.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809018_se_15_30_20240806"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809019_ne_15_30_20240702/mo_m_3809019_ne_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809019_ne_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809019_nw_15_30_20240705/mo_m_3809019_nw_15_30_20240705.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809019_nw_15_30_20240705"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809019_se_15_30_20240702/mo_m_3809019_se_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809019_se_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809019_sw_15_30_20240705/mo_m_3809019_sw_15_30_20240705.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809019_sw_15_30_20240705"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809020_ne_15_30_20240702/mo_m_3809020_ne_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809020_ne_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809020_nw_15_30_20240702/mo_m_3809020_nw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809020_nw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809020_se_15_30_20240702/mo_m_3809020_se_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809020_se_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809020_sw_15_30_20240702/mo_m_3809020_sw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809020_sw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809021_ne_15_30_20240702/mo_m_3809021_ne_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809021_ne_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809021_nw_15_30_20240702/mo_m_3809021_nw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809021_nw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809021_se_15_30_20240702/mo_m_3809021_se_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809021_se_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809021_sw_15_30_20240702/mo_m_3809021_sw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809021_sw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809022_ne_15_30_20240702/mo_m_3809022_ne_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809022_ne_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809022_nw_15_30_20240702/mo_m_3809022_nw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809022_nw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809022_se_15_30_20240702/mo_m_3809022_se_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809022_se_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809022_sw_15_30_20240702/mo_m_3809022_sw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809022_sw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809023_ne_15_30_20240702/mo_m_3809023_ne_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809023_ne_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809023_nw_15_30_20240702/mo_m_3809023_nw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809023_nw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809023_se_15_30_20240702/mo_m_3809023_se_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809023_se_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809023_sw_15_30_20240702/mo_m_3809023_sw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809023_sw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809026_ne_15_30_20240806/mo_m_3809026_ne_15_30_20240806.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809026_ne_15_30_20240806"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809026_se_15_30_20240806/mo_m_3809026_se_15_30_20240806.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809026_se_15_30_20240806"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809027_ne_15_30_20240702/mo_m_3809027_ne_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809027_ne_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809027_nw_15_30_20240806/mo_m_3809027_nw_15_30_20240806.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809027_nw_15_30_20240806"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809027_se_15_30_20240702/mo_m_3809027_se_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809027_se_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809027_sw_15_30_20240806/mo_m_3809027_sw_15_30_20240806.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809027_sw_15_30_20240806"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809028_ne_15_30_20240702/mo_m_3809028_ne_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809028_ne_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809028_nw_15_30_20240702/mo_m_3809028_nw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809028_nw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809028_se_15_30_20240702/mo_m_3809028_se_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809028_se_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809028_sw_15_30_20240702/mo_m_3809028_sw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809028_sw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809029_ne_15_30_20240702/mo_m_3809029_ne_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809029_ne_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809029_nw_15_30_20240702/mo_m_3809029_nw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809029_nw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809029_se_15_30_20240702/mo_m_3809029_se_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809029_se_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809029_sw_15_30_20240702/mo_m_3809029_sw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809029_sw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809030_ne_15_30_20240702/mo_m_3809030_ne_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809030_ne_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809030_nw_15_30_20240702/mo_m_3809030_nw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809030_nw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809030_se_15_30_20240702/mo_m_3809030_se_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809030_se_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809030_sw_15_30_20240702/mo_m_3809030_sw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809030_sw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809031_ne_15_30_20240702/mo_m_3809031_ne_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809031_ne_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809031_nw_15_30_20240702/mo_m_3809031_nw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809031_nw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809031_sw_15_30_20240702/mo_m_3809031_sw_15_30_20240702.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809031_sw_15_30_20240702"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809034_ne_15_30_20241003/mo_m_3809034_ne_15_30_20241003.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809034_ne_15_30_20241003"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809034_se_15_30_20241003/mo_m_3809034_se_15_30_20241003.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809034_se_15_30_20241003"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809035_ne_15_30_20240817/mo_m_3809035_ne_15_30_20240817.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809035_ne_15_30_20240817"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809035_nw_15_30_20241003/mo_m_3809035_nw_15_30_20241003.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809035_nw_15_30_20241003"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809035_se_15_30_20240817/mo_m_3809035_se_15_30_20240817.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809035_se_15_30_20240817"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809035_sw_15_30_20241003/mo_m_3809035_sw_15_30_20241003.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809035_sw_15_30_20241003"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809036_ne_15_30_20241003/mo_m_3809036_ne_15_30_20241003.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809036_ne_15_30_20241003"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809036_nw_15_30_20241003/mo_m_3809036_nw_15_30_20241003.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809036_nw_15_30_20241003"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809036_se_15_30_20241003/mo_m_3809036_se_15_30_20241003.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809036_se_15_30_20241003"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809036_sw_15_30_20241003/mo_m_3809036_sw_15_30_20241003.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809036_sw_15_30_20241003"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809037_ne_15_30_20240809/mo_m_3809037_ne_15_30_20240809.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809037_ne_15_30_20240809"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809037_nw_15_30_20241003/mo_m_3809037_nw_15_30_20241003.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809037_nw_15_30_20241003"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809037_se_15_30_20240809/mo_m_3809037_se_15_30_20240809.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809037_se_15_30_20240809"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809037_sw_15_30_20241003/mo_m_3809037_sw_15_30_20241003.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809037_sw_15_30_20241003"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809038_ne_15_30_20240826/mo_m_3809038_ne_15_30_20240826.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809038_ne_15_30_20240826"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809038_nw_15_30_20240826/mo_m_3809038_nw_15_30_20240826.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809038_nw_15_30_20240826"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809038_se_15_30_20240826/mo_m_3809038_se_15_30_20240826.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809038_se_15_30_20240826"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809038_sw_15_30_20240826/mo_m_3809038_sw_15_30_20240826.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809038_sw_15_30_20240826"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809042_ne_15_30_20240817/mo_m_3809042_ne_15_30_20240817.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809042_ne_15_30_20240817"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809043_ne_15_30_20240817/mo_m_3809043_ne_15_30_20240817.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809043_ne_15_30_20240817"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809043_nw_15_30_20240817/mo_m_3809043_nw_15_30_20240817.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809043_nw_15_30_20240817"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809044_ne_15_30_20240809/mo_m_3809044_ne_15_30_20240809.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809044_ne_15_30_20240809"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809044_nw_15_30_20240817/mo_m_3809044_nw_15_30_20240817.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809044_nw_15_30_20240817"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809045_ne_15_30_20240809/mo_m_3809045_ne_15_30_20240809.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809045_ne_15_30_20240809"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809045_nw_15_30_20240809/mo_m_3809045_nw_15_30_20240809.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809045_nw_15_30_20240809"
+    },
+    {
+      "rel": "item",
+      "href": "./mo_m_3809046_nw_15_30_20240826/mo_m_3809046_nw_15_30_20240826.json",
+      "type": "application/geo+json",
+      "title": "NAIP 2024 DOQQ mo_m_3809046_nw_15_30_20240826"
+    }
+  ]
+}

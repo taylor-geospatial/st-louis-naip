@@ -1,0 +1,71 @@
+# .portolan/metadata.yaml — st-louis-naip
+
+title: "NAIP aerial imagery, St. Louis region"
+description: >
+  USDA National Agriculture Imagery Program (NAIP) coverage of the St. Louis
+  metropolitan region: 184 Cloud-Optimized GeoTIFF DOQQs read in place from the
+  Planetary Computer's public blob store, plus one JPEG raster PMTiles basemap
+  of the whole region. Missouri was flown in 2024 at 30 cm, Illinois in 2025 at
+  60 cm; together they cover the region with no gaps.
+
+contact:
+  name: "TGE Labs"
+  email: ""
+
+license: "other"
+license_url: "https://www.usa.gov/publicdomain/label/1.0/"
+
+providers:
+  - name: "USDA Farm Production and Conservation Business Center (FPAC-BC)"
+    roles: ["producer", "licensor"]
+    url: "https://www.fsa.usda.gov/programs-and-services/aerial-photography/imagery-programs/naip-imagery/"
+  - name: "Microsoft Planetary Computer"
+    roles: ["host", "processor"]
+    url: "https://planetarycomputer.microsoft.com/dataset/naip"
+  - name: "TGE Labs"
+    roles: ["host"]
+    url: "https://github.com/taylor-geospatial/st-louis-naip"
+
+keywords:
+  - NAIP
+  - aerial
+  - imagery
+  - orthophoto
+  - St. Louis
+  - Missouri
+  - Illinois
+  - USDA
+  - public domain
+
+attribution: "USDA NAIP, public domain"
+
+source_url: "https://planetarycomputer.microsoft.com/dataset/naip"
+
+processing_notes: >
+  DOQQ items were selected on 2026-12-13 with a STAC search against the
+  Planetary Computer API (https://planetarycomputer.microsoft.com/api/stac/v1),
+  collection `naip`, bbox -90.75,38.35,-89.95,38.95, taking the latest vintage
+  available for each state: Missouri 2024 (110 DOQQs, 30 cm) and Illinois 2025
+  (74 DOQQs, 60 cm). The COGs are referenced in place, not copied: the upstream
+  blobs are anonymously readable, serve HTTP range requests, send
+  `Access-Control-Allow-Origin: *`, and report `LAYOUT=COG` with six overview
+  levels, so a hosted duplicate of 186 GiB would add nothing a client can use.
+  Item geometry, projection and band metadata are carried through from the
+  upstream STAC items; `file:size` on each asset was measured with an HTTP HEAD.
+  The `naip-basemap` PMTiles was built on a Slurm compute node: each DOQQ was
+  resampled to a common 0.6 m RGB grid in EPSG:26915 (reading the COG
+  overviews), mosaicked as a VRT with the 30 cm Missouri imagery ordered last so
+  it wins in the ~22% of the region where the two state deliveries overlap, then
+  tiled to WebMercatorQuad JPEG z8-z17 with `gdal raster tile` and packed to
+  PMTiles. NAD83 to WGS 84 used the NOAA `us_noaa_mohpgn` / `us_noaa_ilhpgn`
+  horizontal grids rather than PROJ's ballpark fallback.
+
+known_issues: >
+  The two state deliveries are different vintages and different resolutions:
+  Missouri is 2024 at 30 cm, Illinois is 2025 at 60 cm. The seam runs along the
+  Mississippi, so the Metro East reads visibly softer than the Missouri side and
+  is a year newer. NAIP is leaf-on summer/autumn imagery, so tree canopy hides
+  streets and buildings in parts of the region. The fourth (near-infrared) band
+  is present in every referenced COG but is dropped from the basemap, which is
+  RGB only. The basemap stops at z17 (about 0.93 m/px); the 30 cm source
+  supports roughly z19, so zooming past z17 in a map client upsamples.

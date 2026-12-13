@@ -1,0 +1,42 @@
+{
+  "spec_version": "1.0.0",
+  "current_version": "1.0.1",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "created": "2026-12-13T20:50:26.336330Z",
+      "breaking": false,
+      "assets": {
+        "items.parquet": {
+          "sha256": "de7469d6f30d9ae4c4cd1467c23925b61b3198a4b7b184afba8c3581c7c36ba6",
+          "size_bytes": 47253,
+          "href": "naip-2024/items.parquet",
+          "mtime": 1797195026.3158574,
+          "source_fingerprint": "70c33154bd6b36551bc95781b39b555a3e97ba8c8b4d660d326adea224afc1ad"
+        }
+      },
+      "changes": [
+        "items.parquet"
+      ],
+      "message": "Generated items.parquet for STAC GeoParquet queries"
+    },
+    {
+      "version": "1.0.1",
+      "created": "2026-12-13T20:57:10.608712Z",
+      "breaking": false,
+      "assets": {
+        "items.parquet": {
+          "sha256": "85acd3ed791dcbe4d6ecc0dcb4aa168ee92f0fe0fb82b9cc94cffc7695de9534",
+          "size_bytes": 56832,
+          "href": "naip-2024/items.parquet",
+          "mtime": 1797195430.5795243,
+          "source_fingerprint": "d87682f8c5fbf0accc0f3869e421b36fc1f06c96b107943ed8b7bf4fd3bca281"
+        }
+      },
+      "changes": [
+        "items.parquet"
+      ],
+      "message": "Generated items.parquet for STAC GeoParquet queries"
+    }
+  ]
+}

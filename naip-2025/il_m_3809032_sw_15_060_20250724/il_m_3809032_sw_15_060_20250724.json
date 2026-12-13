@@ -1,0 +1,145 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/eo/v2.0.0/schema.json"
+  ],
+  "id": "il_m_3809032_sw_15_060_20250724",
+  "collection": "naip-2025",
+  "bbox": [
+    -90.127659,
+    38.498337,
+    -90.059796,
+    38.564168
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -90.06241,
+          38.498337
+        ],
+        [
+          -90.059796,
+          38.562544
+        ],
+        [
+          -90.125103,
+          38.564168
+        ],
+        [
+          -90.127659,
+          38.499957
+        ],
+        [
+          -90.06241,
+          38.498337
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "datetime": "2025-07-24T16:00:00.000000Z",
+    "gsd": 0.6,
+    "proj:code": "EPSG:26915",
+    "proj:shape": [
+      11890,
+      9495
+    ],
+    "proj:transform": [
+      0.6,
+      0.0,
+      750486.0,
+      0.0,
+      -0.6,
+      4272333.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "proj:bbox": [
+      750486.0,
+      4265199.0,
+      756183.0,
+      4272333.0
+    ],
+    "naip:year": "2025",
+    "naip:state": "il"
+  },
+  "assets": {
+    "data": {
+      "href": "https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809032_sw_15_060_20250724.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "NAIP 2025 DOQQ il_m_3809032_sw_15_060_20250724 (60 cm, RGB+NIR)",
+      "description": "Cloud-Optimized GeoTIFF, read in place from the Planetary Computer's public blob store. Anonymous, range-readable, CORS-open; no token needed.",
+      "roles": [
+        "data"
+      ],
+      "gsd": 0.6,
+      "file:size": 419771429,
+      "eo:bands": [
+        {
+          "name": "Red",
+          "common_name": "red"
+        },
+        {
+          "name": "Green",
+          "common_name": "green"
+        },
+        {
+          "name": "Blue",
+          "common_name": "blue"
+        },
+        {
+          "name": "NIR",
+          "common_name": "nir",
+          "description": "near-infrared"
+        }
+      ],
+      "alternate": {
+        "azure": {
+          "href": "az://naip/v002/il/2025/il_060cm_2025/38090/m_3809032_sw_15_060_20250724.tif",
+          "title": "Azure Blob, anonymous, West Europe (naipeuwest)"
+        }
+      }
+    },
+    "thumbnail": {
+      "href": "https://naipeuwest.blob.core.windows.net/naip/v002/il/2025/il_060cm_2025/38090/m_3809032_sw_15_060_20250724.200.jpg",
+      "type": "image/jpeg",
+      "title": "DOQQ il_m_3809032_sw_15_060_20250724: 200 px preview",
+      "description": "200 px JPEG preview of this DOQQ, generated upstream. For catalog browsers and eyeballing coverage, not analysis.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 14187,
+      "file:checksum": "1220083f84a7438f748ee5bb6ea3eba3950d5f835a1cc1c68ed95c9d44964fe145b0"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/il_m_3809032_sw_15_060_20250724",
+      "type": "application/geo+json",
+      "title": "Upstream STAC item on the Planetary Computer"
+    }
+  ]
+}

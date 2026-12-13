@@ -1,0 +1,11 @@
+# Build scratch and job logs.
+build/out/
+
+# Large regenerable catalog assets. These are published to the bucket but kept
+# out of git: `build/make_thumbnails.py` rebuilds the overviews from the
+# referenced COGs, and `build/build_basemap.sh` rebuilds the PMTiles on Slurm.
+*.pmtiles
+overview.tif
+
+# GDAL in-progress temp files (overview.tif_<pid>_<n>)
+*.tif_*
