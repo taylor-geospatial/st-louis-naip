@@ -172,6 +172,6 @@ ls -l "$SCRATCH/thumbnail.png"
 
 say "=== Stage 6: copy back to /u ==="
 rsync -av --progress "$PM" "$SCRATCH/thumbnail.png" "$SCRATCH/pmtiles_show.txt" \
-      "$SCRATCH/fetch.err" "$OUT_NFS/"
+      "$OUT_NFS/"
 say "DONE. Artifacts in $OUT_NFS"
 ls -lh "$OUT_NFS"

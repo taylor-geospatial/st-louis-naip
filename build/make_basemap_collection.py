@@ -95,6 +95,7 @@ def main():
 
     pm = os.path.join(CDIR, "naip-stl.pmtiles")
     th = os.path.join(CDIR, "thumbnail.png")
+    ovr = os.path.join(CDIR, "overview.tif")
     shutil.copy2(pm_src, pm)
     if os.path.exists(th_src):
         shutil.copy2(th_src, th)
@@ -113,6 +114,8 @@ def main():
         "stac_extensions": [
             "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
             "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+            # required to declare the rel:pmtiles link (PTL-VIZ-003)
+            "https://stac-extensions.github.io/web-map-links/v1.2.0/schema.json",
         ],
         "id": "naip-basemap",
         "title": "NAIP raster basemap for the St. Louis region (PMTiles, z8–z17)",
@@ -143,12 +146,26 @@ def main():
         },
         "summaries": {"gsd": [0.6], "proj:code": ["EPSG:3857"]},
         "assets": {
+            # The whole region as one COG. It is the collection's primary data
+            # asset: a raster PMTiles has no GeoParquet behind it, so without a
+            # raster `data` asset the collection reads as having no data at all.
+            # It is also the thing to open if you want the mosaic in GDAL rather
+            # than in a web map.
+            "overview": asset(
+                "./overview.tif", ovr,
+                "image/tiff; application=geotiff; profile=cloud-optimized",
+                "NAIP St. Louis region mosaic, 10 m overview (COG)",
+                ("The whole region as a single RGB Cloud-Optimized GeoTIFF at "
+                 "10 m in EPSG:3857, mosaicked from both state deliveries. Open "
+                 "this in GDAL or QGIS for the regional picture; use the PMTiles "
+                 "for a web map and the imagery collections for full resolution."),
+                ["data", "overview"]),
             "pmtiles": asset(
                 "./naip-stl.pmtiles", pm, "application/vnd.pmtiles",
                 "NAIP St. Louis region basemap (PMTiles, z8–z17, JPEG)",
                 ("Single-file raster tile archive. Read tiles over HTTP range "
                  "requests with the pmtiles protocol; no tile server needed."),
-                ["data", "visual"]),
+                ["visual"]),
             "thumbnail": asset(
                 "./thumbnail.png", th, "image/png",
                 "NAIP St. Louis region basemap: preview",
@@ -174,13 +191,16 @@ def main():
             {"rel": "license", "href": "https://www.usa.gov/publicdomain/label/1.0/",
              "type": "text/html",
              "title": "US public domain: NAIP carries no copyright; credit USDA FSA"},
+            {"rel": "via",
+             "href": "https://www.fsa.usda.gov/programs-and-services/aerial-photography/imagery-programs/naip-imagery/",
+             "type": "text/html",
+             "title": "USDA FSA NAIP: the imagery this mosaic is built from"},
             {"rel": "pmtiles", "href": "./naip-stl.pmtiles",
              "type": "application/vnd.pmtiles",
              "title": "NAIP St. Louis region basemap (PMTiles)",
-             "pmtiles:layers": [
-                 {"id": "naip", "name": "NAIP RGB imagery", "geometry": "raster",
-                  "minzoom": MINZ, "maxzoom": MAXZ}
-             ]},
+             # web-map-links v1.2.0 types pmtiles:layers as an array of
+             # strings, not objects.
+             "pmtiles:layers": ["naip"]},
             {"rel": "related", "href": "../naip-2024/collection.json",
              "type": "application/json",
              "title": "The 30 cm Missouri imagery this was built from"},

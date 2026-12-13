@@ -1,0 +1,183 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.2.0/schema.json"
+  ],
+  "id": "naip-basemap",
+  "title": "NAIP raster basemap for the St. Louis region (PMTiles, z8\u2013z17)",
+  "description": "The whole St. Louis region as one raster basemap: USDA NAIP aerial\nimagery mosaicked, reprojected to Web Mercator and tiled to JPEG at zoom\n8\u201317 in a single PMTiles archive. One HTTP range-readable file, no tile\nserver.\n\nBuilt from the two imagery collections in this catalog \u2014\n[naip-2024](../naip-2024/collection.json) (Missouri, 30 cm) and\n[naip-2025](../naip-2025/collection.json) (Illinois, 60 cm) \u2014 resampled to a\ncommon 0.6 m grid before tiling. The two state deliveries overlap by about 22%\nalong the Mississippi; the 30 cm Missouri imagery is ordered last in the mosaic,\nso it is the one that renders where both cover the same ground.\n\nThis is the display copy. It is **RGB only** \u2014 the near-infrared band is dropped \u2014\nand it stops at z17, roughly 0.93 m/px. The 30 cm source supports about z19,\nso for anything needing full resolution, or the NIR band, read the COGs the\nimagery collections point at. See [AGENTS.md](AGENTS.md).\n\nNAIP is US public domain. Credit `USDA NAIP, public domain`.",
+  "keywords": [
+    "NAIP",
+    "aerial",
+    "imagery",
+    "basemap",
+    "PMTiles",
+    "raster",
+    "St. Louis",
+    "USDA",
+    "public domain"
+  ],
+  "license": "other",
+  "updated": "2026-12-13T20:40:00Z",
+  "providers": [
+    {
+      "name": "USDA Farm Production and Conservation Business Center (FPAC-BC)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "description": "Acquires NAIP through the Aerial Photography Field Office. US federal work, released into the public domain.",
+      "url": "https://www.fsa.usda.gov/programs-and-services/aerial-photography/imagery-programs/naip-imagery/"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "description": "Mosaicked, reprojected and tiled the imagery, and hosts this PMTiles archive.",
+      "url": "https://github.com/taylor-geospatial/st-louis-naip"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.75,
+          38.35,
+          -89.95,
+          38.95
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2024-07-02T00:00:00Z",
+          "2025-09-17T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "summaries": {
+    "gsd": [
+      0.6
+    ],
+    "proj:code": [
+      "EPSG:3857"
+    ]
+  },
+  "assets": {
+    "overview": {
+      "href": "./overview.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "NAIP St. Louis region mosaic, 10 m overview (COG)",
+      "description": "The whole region as a single RGB Cloud-Optimized GeoTIFF at 10 m in EPSG:3857, mosaicked from both state deliveries. Open this in GDAL or QGIS for the regional picture; use the PMTiles for a web map and the imagery collections for full resolution.",
+      "roles": [
+        "data",
+        "overview"
+      ],
+      "file:size": 26369975,
+      "file:checksum": "1220c3e14d7e5d8ba68e8189d7e053d251fde998f5cbc000e293527733a6ab7ce89e"
+    },
+    "pmtiles": {
+      "href": "./naip-stl.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "NAIP St. Louis region basemap (PMTiles, z8\u2013z17, JPEG)",
+      "description": "Single-file raster tile archive. Read tiles over HTTP range requests with the pmtiles protocol; no tile server needed.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 2481612811,
+      "file:checksum": "1220091af79b3b78faed8692dfcc972197811388246a3bebb94f931c17b06b365b42"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "NAIP St. Louis region basemap: preview",
+      "description": "Static preview of the mosaic extent, for catalog browsers and search results, not for analysis.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 2047939,
+      "file:checksum": "1220b15e45a29cf71ed11fb0be1a9ae341235cb67dfeb6f23001d3539cc44f181fcc"
+    },
+    "style-aerial": {
+      "href": "./styles/aerial.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Default style: aerial imagery",
+      "description": "MapLibre style drawing the NAIP mosaic full-opacity over a dark background, so gaps outside the region read as empty rather than white.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 670,
+      "file:checksum": "122006b619cb36415e1094ac0c5802dcf7a726eac5b55d58b81a44e07d606b6c854e"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "./collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "NAIP raster basemap: README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "NAIP raster basemap: agent guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.usa.gov/publicdomain/label/1.0/",
+      "type": "text/html",
+      "title": "US public domain: NAIP carries no copyright; credit USDA FSA"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.fsa.usda.gov/programs-and-services/aerial-photography/imagery-programs/naip-imagery/",
+      "type": "text/html",
+      "title": "USDA FSA NAIP: the imagery this mosaic is built from"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./naip-stl.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "NAIP St. Louis region basemap (PMTiles)",
+      "pmtiles:layers": [
+        "naip"
+      ]
+    },
+    {
+      "rel": "related",
+      "href": "../naip-2024/collection.json",
+      "type": "application/json",
+      "title": "The 30 cm Missouri imagery this was built from"
+    },
+    {
+      "rel": "related",
+      "href": "../naip-2025/collection.json",
+      "type": "application/json",
+      "title": "The 60 cm Illinois imagery this was built from"
+    }
+  ]
+}

@@ -63,6 +63,12 @@
       "href": "./naip-2025/collection.json",
       "type": "application/json",
       "title": "NAIP 2025, Illinois side of the St. Louis region (60 cm)"
+    },
+    {
+      "rel": "child",
+      "href": "./naip-basemap/collection.json",
+      "type": "application/json",
+      "title": "NAIP raster basemap for the St. Louis region (PMTiles, z8-z17)"
     }
   ],
   "title": "NAIP aerial imagery, St. Louis region",

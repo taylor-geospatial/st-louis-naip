@@ -18,6 +18,12 @@ The 2025 National Agriculture Imagery Program flight over the Illinois
 side of the St. Louis region — the Metro East — 74 DOQQs at 60 cm ground sample
 distance, 27.2 GiB of four-band (red, green, b...
 
+### [NAIP raster basemap for the St. Louis region (PMTiles, z8–z17)](st-louis-naip/naip-basemap/)
+
+The whole St. Louis region as one raster basemap: USDA NAIP aerial
+imagery mosaicked, reprojected to Web Mercator and tiled to JPEG at zoom
+8–17 in a single PMTiles archive. One HTTP range-readable...
+
 ## Coverage
 
 **Spatial Extent**
