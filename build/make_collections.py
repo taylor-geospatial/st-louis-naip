@@ -369,7 +369,17 @@ def main():
                  "title": "nthh/naip: the CONUS RGB JPEG COG mirror the `visual` assets come from"},
             ] + item_links,
         }
-        with open(os.path.join(cdir, "collection.json"), "w") as fh:
+        # Collection-level assets (thumbnail, overview) are produced separately by
+        # make_thumbnails.py and are expensive to rebuild, so carry them across a
+        # regeneration instead of dropping them on the floor.
+        cpath = os.path.join(cdir, "collection.json")
+        if os.path.exists(cpath):
+            prior = json.load(open(cpath)).get("assets") or {}
+            if prior:
+                coll["assets"] = {**prior, **coll.get("assets", {})}
+                print(f"  carried over {len(prior)} collection asset(s): "
+                      f"{', '.join(sorted(prior))}")
+        with open(cpath, "w") as fh:
             json.dump(coll, fh, indent=2)
         print(f"{s['cid']}: {len(feats)} items, {total / 1024 ** 3:.1f} GiB referenced, "
               f"bbox {[round(v, 4) for v in bbox]}, {dates}")

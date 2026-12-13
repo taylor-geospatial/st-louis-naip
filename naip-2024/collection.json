@@ -10,7 +10,7 @@
   "id": "naip-2024",
   "title": "NAIP 2024, Missouri side of the St. Louis region (30 cm)",
   "updated": "2026-12-13T20:40:00Z",
-  "description": "The 2024 National Agriculture Imagery Program flight over the Missouri\nside of the St. Louis region: 110 DOQQs at 30 cm ground sample distance,\n159.1 GiB of four-band (red, green, blue, near-infrared) Cloud-Optimized\nGeoTIFFs in NAD83 / UTM zone 15N (EPSG:26915), flown 2024-07-02 to 2024-10-03.\n\n**Nothing is copied here.** Every item carries the same scene twice, from two\nindependent public hosts, and this collection stores neither:\n\n- `visual` — RGB, YCbCr JPEG, **about 100 MB**, from the\n  [nthh/naip](https://source.coop/nthh/naip) mirror on Source Cooperative.\n  Full 30 cm resolution. **Read this one unless you need otherwise.**\n- `data` — RGB + near-infrared, DEFLATE, lossless, about 1.5 GB, from the\n  [Planetary Computer](https://planetarycomputer.microsoft.com/dataset/naip).\n  For NDVI, change detection, or anything JPEG artefacts would spoil.\n\nBoth are real COGs with six overview levels, anonymously readable, answering\nHTTP range requests and sending `Access-Control-Allow-Origin: *` — no token,\nand no need for this catalog to stand in the middle. What this collection adds\nis the regional selection, the measured sizes and checksums, and the metadata.\n\nThis is the Missouri half of the region. Illinois is flown in alternate years and\nlives in [naip-2025](../naip-2025/collection.json); the two together cover the\nregion with no gaps. See [AGENTS.md](AGENTS.md) for how to read a window.\n\nNAIP is US public domain. Credit USDA FSA.",
+  "description": "The 2024 National Agriculture Imagery Program flight over the Missouri\nside of the St. Louis region: 110 DOQQs at 30 cm ground sample distance,\n159.1 GiB of four-band (red, green, blue, near-infrared) Cloud-Optimized\nGeoTIFFs in NAD83 / UTM zone 15N (EPSG:26915), flown 2024-07-02 to 2024-10-03.\n\n**Nothing is copied here.** Every item carries the same scene twice, from two\nindependent public hosts, and this collection stores neither:\n\n- `visual` \u2014 RGB, YCbCr JPEG, **about 100 MB**, from the\n  [nthh/naip](https://source.coop/nthh/naip) mirror on Source Cooperative.\n  Full 30 cm resolution. **Read this one unless you need otherwise.**\n- `data` \u2014 RGB + near-infrared, DEFLATE, lossless, about 1.5 GB, from the\n  [Planetary Computer](https://planetarycomputer.microsoft.com/dataset/naip).\n  For NDVI, change detection, or anything JPEG artefacts would spoil.\n\nBoth are real COGs with six overview levels, anonymously readable, answering\nHTTP range requests and sending `Access-Control-Allow-Origin: *` \u2014 no token,\nand no need for this catalog to stand in the middle. What this collection adds\nis the regional selection, the measured sizes and checksums, and the metadata.\n\nThis is the Missouri half of the region. Illinois is flown in alternate years and\nlives in [naip-2025](../naip-2025/collection.json); the two together cover the\nregion with no gaps. See [AGENTS.md](AGENTS.md) for how to read a window.\n\nNAIP is US public domain. Credit USDA FSA.",
   "keywords": [
     "NAIP",
     "aerial",
@@ -875,6 +875,29 @@
     }
   ],
   "assets": {
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "NAIP 2024, Missouri side of the St. Louis region (30 cm): preview",
+      "description": "Static preview of the whole collection extent, for catalog browsers and search results, not for analysis.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1714282,
+      "file:checksum": "1220d23f72284b08d15a2775f78fa90b49b409e1439eb68d66a1ab1d8ea9d0b68b49"
+    },
+    "overview": {
+      "href": "./overview.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "NAIP 2024, Missouri side of the St. Louis region (30 cm): 10 m overview mosaic",
+      "description": "The whole collection as one RGB Cloud-Optimized GeoTIFF at 10 m in EPSG:3857, so a client can draw the full extent without opening every scene. Downsampled from the referenced DOQQs; use the items for anything at native resolution.",
+      "roles": [
+        "visual",
+        "overview"
+      ],
+      "file:size": 29413285,
+      "file:checksum": "1220823951940aff537cd5217ab31b0c1bb4132356badd3a66ff9d8558ec18443850"
+    },
     "geoparquet-items": {
       "href": "./items.parquet",
       "type": "application/vnd.apache.parquet",
