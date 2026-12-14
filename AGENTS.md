@@ -6,7 +6,7 @@ without wasting requests.
 
 ## Overview
 
-This catalog holds **three collections**, all covering the St. Louis metro
+This catalog holds **two collections**, both covering the St. Louis metro
 (bbox `-90.75, 38.35, -89.95, 38.95`), built from the same 184 USDA NAIP
 DOQQs — Missouri flown 2024 at 30 cm, Illinois (Metro East) flown 2025 at
 60 cm:
@@ -17,15 +17,19 @@ DOQQs — Missouri flown 2024 at 30 cm, Illinois (Metro East) flown 2025 at
 - [`naip-2025`](naip-2025/collection.json) — 74 Illinois DOQQs at 60 cm,
   same shape. Straddles UTM 15N/16N: 11 items are EPSG:26916, the rest
   EPSG:26915.
-- [`naip-basemap`](naip-basemap/collection.json) — the same imagery
-  mosaicked, reprojected to Web Mercator and tiled into one RGB JPEG raster
-  PMTiles archive, zoom 8–17.
 
-**This catalog hosts no source imagery.** `naip-2024`/`naip-2025` are
-reference collections: every item points at bytes someone else serves — the
-Planetary Computer for the 4-band originals (`data`), the nthh/naip mirror on
-data.source.coop for the small RGB renditions (`visual`). Only the PMTiles,
-the two overview COGs and the item mirrors are this catalog's own bytes.
+**This catalog hosts no source imagery.** Both are reference collections:
+every item points at bytes someone else serves — the Planetary Computer for
+the 4-band originals (`data`), the nthh/naip mirror on data.source.coop for
+the small RGB renditions (`visual`). Only the two overview COGs, the two item
+mirrors and the thumbnails are this catalog's own bytes — about 45 MB in all.
+
+**Looking for rendered tiles?** There is no tileset here. A `naip-basemap`
+collection (one JPEG raster PMTiles archive, z8–z17) was removed on
+2026-12-14: raster PMTiles is discouraged, and serving this region as tiles is
+the job of tiles.portolan-sdi.org's mosaic XYZ endpoint, which reads the item
+mirrors and overview COGs in this catalog. See "Known issues" in the
+[README](README.md).
 
 Those two collections were briefly removed on 2026-12-14 as duplicating
 discovery nthh's national NAIP STAC-GeoParquet catalog already provides, and
@@ -85,7 +89,7 @@ GROUP BY 1, 2 ORDER BY 1, 2;
 └──────────────┴────────────┴─────────┘
 ```
 
-184 scenes total — exactly this basemap's source list (see
+184 scenes total — exactly this catalog's item count (see
 [`build/doqq_urls.txt`](https://github.com/taylor-geospatial/st-louis-naip/blob/main/build/doqq_urls.txt)
 in this repository for the literal URL list). To read one, select its `href`
 out of the `assets.image` struct:
@@ -123,34 +127,34 @@ https://github.com/portolan-sdi/portolan-registry) is where nthh's catalog —
 and this one — are listed. Start there to find other registered catalogs
 covering a region or theme you care about.
 
-## The basemap
+## Drawing the imagery
 
-`naip-basemap` is one PMTiles of RGB JPEG tiles, z8–z17, WebMercatorQuad, built
-from the 184 DOQQs above. Use it for display; use the source DOQQs (via a or b
-above) for analysis. It is RGB only — the NIR band is not in it.
+There is no tileset in this catalog. Two things to draw instead:
 
-```js
-// MapLibre GL JS
-const p = new pmtiles.PMTiles(
-  "https://data.source.coop/tge-labs/st-louis-naip/naip-basemap/naip-stl.pmtiles");
-protocol.add(p);
-map.addSource("naip", {
-  type: "raster",
-  url: "pmtiles://https://data.source.coop/tge-labs/st-louis-naip/naip-basemap/naip-stl.pmtiles",
-  tileSize: 256,
-  attribution: "USDA NAIP, public domain",
-});
-map.addLayer({ id: "naip", type: "raster", source: "naip" });
-```
+- **Per collection, the whole extent at once:** `overview.tif`, a 10 m RGB
+  JPEG COG in EPSG:3857 with embedded band statistics, role
+  `["visual", "overview"]`. One range-readable file, good for a context map or
+  a locator; not for analysis.
+- **Seamless, z0 to native resolution:** tiles.portolan-sdi.org builds an XYZ
+  mosaic from these collections' `items.parquet` mirrors, using each
+  collection's `overview.tif` below the item mosaic's own zoom floor. That
+  service, not a baked tileset, is how this region's imagery is served.
 
-See [naip-basemap/AGENTS.md](naip-basemap/AGENTS.md) for the full usage guide
-(styles, inspecting the PMTiles header, what z17 costs you).
+For analysis read the source DOQQs through (a) or (b) above — full resolution
+and the NIR band.
+
+A `naip-basemap` collection (one RGB JPEG raster PMTiles archive, z8–z17,
+built from the 184 DOQQs) lived here until 2026-12-14. Raster PMTiles is
+discouraged: the Portolan model expects a PMTiles archive to render vector
+GeoParquet owned by the same collection (PTL-AST-009 / PORTO-FMT-062), and a
+JPEG tileset has nothing of the kind behind it. Any code still pointing at
+`naip-basemap/naip-stl.pmtiles` should move to the mosaic XYZ endpoint.
 
 ## Gotchas (reading the source DOQQs directly, from nthh or the Planetary Computer)
 
-These no longer apply to anything stored in *this* catalog — there are no
-items here — but they are real facts about the NAIP scenes you will fetch from
-(a) or (b) above, so they are worth keeping in front of you.
+These are facts about the NAIP scenes you will fetch from (a) or (b) above
+rather than about the item stubs stored here, so they are worth keeping in
+front of you before you open one.
 
 - **CRS is NAD83 / UTM, not WGS 84** — reproject your query point, not the
   raster. And it is not one zone: Missouri DOQQs in this region are all
@@ -159,8 +163,8 @@ items here — but they are real facts about the NAIP scenes you will fetch from
   assume it. This also means `gdalbuildvrt` **cannot** mosaic a set of Illinois
   scenes spanning both zones — it refuses mixed projections and skips the odd
   ones with only a warning, leaving a hole. Use `gdalwarp`, which reprojects
-  them (this is exactly why `build/build_basemap.sh` uses `gdalwarp`, not
-  `gdalbuildvrt`, in its fetch stage).
+  them (this is exactly why `build/make_thumbnails.py` feeds the scenes to
+  `gdalwarp` directly instead of building a VRT first).
 - **NAD83 → WGS 84 is not a no-op here.** PROJ wants the NOAA
   `us_noaa_mohpgn` / `us_noaa_ilhpgn` grids; without them it falls back to a
   ballpark transform, which is a metre or two and spams errors. `projsync

@@ -34,8 +34,8 @@ with rasterio.open(cog) as src:          # 23767 x 18946, overviews [2,4,8,16,32
 ## What is specific to this collection
 
 - **30 cm**, twice the detail of the Illinois side. Supports roughly z19 in a
-  web map; the `naip-basemap` PMTiles stops at z17, so go to the COG if you
-  need more.
+  web map; this collection's own `overview.tif` is 10 m, so go to the item
+  COGs for anything past a context map.
 - **Flight dates span July to October 2024** and are not uniform across the
   collection — `m_3809031` is 2024-07-02, the southern tiles are 2024-10-03.
   Sun angle and vegetation differ visibly between tiles flown months apart. The

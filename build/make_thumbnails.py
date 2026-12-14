@@ -250,8 +250,8 @@ def main():
 # alone -- whatever wrote them ran when that was the collection's only asset --
 # so `thumbnail.png` and `overview.tif` were registered in STAC but never
 # uploaded. Writing them here, where they are built, keeps the tracked set
-# honest. Same shape and merge rules as make_basemap_collection.write_versions;
-# re-running is idempotent, and unchanged assets do not bump the version.
+# honest. Re-running is idempotent, and unchanged assets do not bump the
+# version.
 TRACKED = ("items.parquet", "thumbnail.png", "overview.tif")
 
 
@@ -285,9 +285,9 @@ def write_versions(cid, cdir, assets):
     prior_assets = prior["versions"][-1]["assets"] if prior["versions"] else {}
     # Compare by HREF, not by key. portolan's own writer keyed these by bare
     # filename ("items.parquet") while recording the root-relative path in
-    # `href`; make_basemap_collection.write_versions keys by that path, and push
-    # accepts either (portolan_cli.sync.push._load_versioned_asset_paths adds
-    # both the key and the href). Looking a full href up in a bare-keyed prior
+    # `href`, while this writer keys by that path; push accepts either
+    # (portolan_cli.sync.push._load_versioned_asset_paths adds both the key
+    # and the href). Looking a full href up in a bare-keyed prior
     # entry misses every time, which on the first run after this change reported
     # every asset as changed -- items.parquet included, with a sha256 identical
     # to the version before it -- and reported the re-keyed entry as dropped.

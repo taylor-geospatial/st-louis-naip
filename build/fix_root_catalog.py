@@ -6,16 +6,21 @@ collections exist, and a mirror needs a top-level `updated` (PORTO-CORE-057).
 Re-runnable: it rewrites the link list (and the title/description) rather than
 appending to it.
 
-Three-collection layout (2026-12-14, restored): the `naip-2024`/`naip-2025`
-reference collections are children again. They were briefly removed as
-duplicating discovery that nthh's national NAIP STAC-GeoParquet catalog
-already provides, but their `collection-mirror` item mirrors are what
+Two-collection layout (2026-12-14): `naip-2024` and `naip-2025`, the reference
+collections whose `collection-mirror` item mirrors are what
 tiles.portolan-sdi.org builds this region's seamless COG mosaic from (that
-repo's docs/plans/seamless-raster.md, D5 and Phase 1) -- without them the
-catalog serves only the baked PMTiles basemap, z8-z17. The duplication is
-real and accepted for this thin wrapper's lifetime; the root links still
-route readers to nthh's catalog and the registry for anything beyond these
-184 scenes.
+repo's docs/plans/seamless-raster.md, D5 and Phase 1). They duplicate
+discovery that nthh's national NAIP STAC-GeoParquet catalog also provides;
+that duplication is real and accepted for this thin wrapper's lifetime, and
+the root links still route readers to nthh's catalog and the registry for
+anything beyond these 184 scenes.
+
+`naip-basemap` was removed on 2026-12-14. It was a JPEG raster PMTiles
+tileset, and raster PMTiles is discouraged: the Portolan model expects a
+PMTiles archive to render vector GeoParquet owned by the same collection,
+which is exactly what PTL-AST-009 checks. Serving this region's imagery as
+tiles is the mosaic XYZ endpoint's job, not a baked tileset's; the basemap
+was always meant to be temporary.
 """
 import json
 import os
@@ -28,8 +33,7 @@ DESCRIPTION = (
     "USDA NAIP aerial imagery covering the St. Louis metropolitan region, "
     "public domain: 184 DOQQs referenced in place as Cloud-Optimized GeoTIFFs "
     "(2024 Missouri at 30 cm, 2025 Illinois at 60 cm), each collection with a "
-    "GeoParquet item mirror and a 10 m overview COG, plus one JPEG raster "
-    "PMTiles basemap for the whole region at zoom 8-17. For NAIP scenes "
+    "GeoParquet item mirror and a 10 m overview COG. For NAIP scenes "
     "outside this region, see nthh's national NAIP STAC-GeoParquet catalog "
     "and the Portolan registry (AGENTS.md, 'Finding the source imagery')."
 )
@@ -37,7 +41,6 @@ DESCRIPTION = (
 CHILDREN = [
     ("naip-2024", "NAIP 2024, Missouri side of the St. Louis region (30 cm)"),
     ("naip-2025", "NAIP 2025, Illinois side of the St. Louis region (60 cm)"),
-    ("naip-basemap", "NAIP raster basemap for the St. Louis region (PMTiles, z8-z17)"),
 ]
 
 path = os.path.join(ROOT, "catalog.json")
