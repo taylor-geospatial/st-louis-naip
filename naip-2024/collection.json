@@ -883,8 +883,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 968701,
-      "file:checksum": "1220fae14f071d091a144e634418c014ad2e634d85ade7eef7f1743c2e4eb84b2116"
+      "file:size": 954789,
+      "file:checksum": "1220f5d48cd37f44ad46669031f17c152e8bbaac4ac06ff407d77ef1bf4a819e1cd0"
     },
     "overview": {
       "href": "./overview.tif",
@@ -897,8 +897,8 @@
         "visual",
         "overview"
       ],
-      "file:size": 28952916,
-      "file:checksum": "12209be8bdcf526a54b2b0866c4921be69dbd5263e33862ceece33c2ee2ed5f1a9b9"
+      "file:size": 29222372,
+      "file:checksum": "122083fb64428e38dc25da67b91d3b88ddd071da3ca6973dbf3a6d8dc43ba957242a"
     },
     "geoparquet-items": {
       "href": "./items.parquet",

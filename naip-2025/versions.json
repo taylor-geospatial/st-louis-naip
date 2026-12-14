@@ -58,17 +58,17 @@
     },
     {
       "version": "1.0.3",
-      "created": "2026-12-14T14:18:52.914872Z",
+      "created": "2026-12-14T14:46:30.088688Z",
       "breaking": false,
       "assets": {
         "naip-2025/thumbnail.png": {
-          "sha256": "c4e1e8221f050ff915b911c05bd8f461db9e4e177c18d861844b6f65c1846e9c",
-          "size_bytes": 659305,
+          "sha256": "3fb8e6e18b45c24d22c61173a371d5fd9efd11d2329d1da1c35b38bb4d357a69",
+          "size_bytes": 652525,
           "href": "naip-2025/thumbnail.png"
         },
         "naip-2025/overview.tif": {
-          "sha256": "208e788ff50fa9e5993da4544025e70c10b79ceed61caba0acea8b760359aec1",
-          "size_bytes": 17758051,
+          "sha256": "d3710617aafb5e8edc02a7f259e415bf15abb26df9880108cf751bd0a0d9286d",
+          "size_bytes": 17819426,
           "href": "naip-2025/overview.tif"
         },
         "naip-2025/items.parquet": {

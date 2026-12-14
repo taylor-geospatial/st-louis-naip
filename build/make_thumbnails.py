@@ -156,13 +156,40 @@ def main():
         ov = os.path.join(cdir, "overview.tif")
         print(f"[{cid}] overview COG at {OVERVIEW_RES} m from {len(hrefs)} "
               f"remote COGs ...", flush=True)
-        run(["gdalwarp", "-q", "-overwrite", "-tr", str(OVERVIEW_RES),
-             str(OVERVIEW_RES), "-r", "average", "-ovr", "AUTO",
-             "-srcband", "1", "-srcband", "2", "-srcband", "3",
-             "-t_srs", "EPSG:3857", "-of", "COG",
-             "-co", "COMPRESS=JPEG", "-co", "QUALITY=85",
-             "-co", "BLOCKSIZE=512", "-co", "NUM_THREADS=ALL_CPUS"]
-            + ["/vsicurl/" + h for h in hrefs] + [ov])
+        # Two steps, not one, so the published COG carries embedded band
+        # statistics (PTL-DAT-009: "every COG band carries embedded
+        # min/max/mean/stddev statistics"). gdalwarp has no -stats, and stats
+        # cannot be added afterwards: GDAL refuses to touch a file that already
+        # has COG layout ("Updating it will generally result in losing part of
+        # the optimizations"), so gdal_edit.py -stats on the finished overview
+        # is a no-op. gdal_translate DOES take -stats, and writes them into the
+        # COG's own GDAL_METADATA tag rather than a .aux.xml sidecar -- a
+        # sidecar would not be published and would not count. Hence: warp to a
+        # lossless tiled intermediate, then translate that to the JPEG COG with
+        # -stats. Going through a DEFLATE intermediate rather than warping
+        # straight to JPEG and re-translating also keeps the imagery to a
+        # SINGLE lossy encode, and means the statistics describe the
+        # pre-compression pixels.
+        tmp = ov + ".warp.tif"
+        try:
+            run(["gdalwarp", "-q", "-overwrite", "-tr", str(OVERVIEW_RES),
+                 str(OVERVIEW_RES), "-r", "average", "-ovr", "AUTO",
+                 "-srcband", "1", "-srcband", "2", "-srcband", "3",
+                 "-t_srs", "EPSG:3857", "-of", "GTiff",
+                 "-co", "TILED=YES", "-co", "COMPRESS=DEFLATE",
+                 "-co", "NUM_THREADS=ALL_CPUS"]
+                + ["/vsicurl/" + h for h in hrefs] + [tmp])
+            # OVERVIEW_RESAMPLING is explicit because the COG driver would
+            # otherwise pick its own default; averaging matches the warp above
+            # and the pyramid the previous single-step build produced.
+            run(["gdal_translate", "-q", "-stats", "-of", "COG",
+                 "-co", "COMPRESS=JPEG", "-co", "QUALITY=85",
+                 "-co", "BLOCKSIZE=512", "-co", "OVERVIEW_RESAMPLING=AVERAGE",
+                 "-co", "NUM_THREADS=ALL_CPUS", tmp, ov])
+        finally:
+            for junk in (tmp, tmp + ".aux.xml", ov + ".aux.xml"):
+                if os.path.exists(junk):
+                    os.remove(junk)
 
         thumb = os.path.join(cdir, "thumbnail.png")
         print(f"[{cid}] thumbnail ...", flush=True)
