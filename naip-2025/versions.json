@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.2",
+  "current_version": "1.0.3",
   "versions": [
     {
       "version": "1.0.0",
@@ -55,6 +55,34 @@
         "items.parquet"
       ],
       "message": "Generated items.parquet for STAC GeoParquet queries"
+    },
+    {
+      "version": "1.0.3",
+      "created": "2026-12-14T13:56:02.039450Z",
+      "breaking": false,
+      "assets": {
+        "naip-2025/thumbnail.png": {
+          "sha256": "01c512a7d284e9080d32160eefa2a97a948c65a98f2a606b07688b91f778e6b6",
+          "size_bytes": 1131615,
+          "href": "naip-2025/thumbnail.png"
+        },
+        "naip-2025/overview.tif": {
+          "sha256": "208e788ff50fa9e5993da4544025e70c10b79ceed61caba0acea8b760359aec1",
+          "size_bytes": 17758051,
+          "href": "naip-2025/overview.tif"
+        },
+        "naip-2025/items.parquet": {
+          "sha256": "e571c3189842100dd7e74715ae001dfc131fbcd9e7f949de2c05a27425f1acef",
+          "size_bytes": 59212,
+          "href": "naip-2025/items.parquet"
+        }
+      },
+      "changes": [
+        "naip-2025/items.parquet",
+        "naip-2025/overview.tif",
+        "naip-2025/thumbnail.png"
+      ],
+      "message": "item mirror, overview COG and thumbnail"
     }
   ]
 }

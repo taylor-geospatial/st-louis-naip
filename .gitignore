@@ -1,5 +1,7 @@
 # Build scratch and job logs.
 build/out/
+__pycache__/
+*.pyc
 
 # Large regenerable catalog assets. These are published to the bucket but kept
 # out of git (~73 MB of COGs plus a 2.3 GiB PMTiles; this catalog is a thin,

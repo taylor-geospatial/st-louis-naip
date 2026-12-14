@@ -23,7 +23,7 @@ else will tell you it is missing.
 Sources (changed 2026-12-14): the per-item `visual` hrefs recorded in this
 repo's own item stubs, i.e. the 3-band RGB JPEG COGs nthh publishes on
 data.source.coop. Previously this read `assets.image` out of an uncommitted
-`$STL_NAIP_CACHE/pc_items.json` dump -- the 4-band Planetary Computer
+`$STL_NAIP_CACHE/pc_items.json` -- the 4-band Planetary Computer
 originals, with `-srcband 1 -srcband 2 -srcband 3` to drop NIR. Reading the
 stubs instead makes the script reproducible from a clean checkout, and matches
 the overview to the exact pixels the mosaic tier itself serves (the tiles
@@ -195,7 +195,15 @@ def write_versions(cid, cdir, assets):
     prior_assets = prior["versions"][-1]["assets"] if prior["versions"] else {}
     changed = sorted(href for href, a in current.items()
                      if prior_assets.get(href, {}).get("sha256") != a["sha256"])
-    dropped = sorted(set(prior_assets) - set(current))
+    # A prior entry counts as dropped only when the FILE it names is gone, not
+    # when only its key spelling changed. portolan's own writer keyed these by
+    # bare filename ("items.parquet") while recording the root-relative path in
+    # `href`; make_basemap_collection.write_versions keys by that path, and
+    # push accepts either (portolan_cli.sync.push._load_versioned_asset_paths
+    # adds both the key and the href). Comparing keys alone would report the
+    # re-keyed items.parquet as a deletion on the first run after this change.
+    prior_hrefs = {a.get("href", key) for key, a in prior_assets.items()}
+    dropped = sorted(href for href in prior_hrefs if href not in current)
     if not changed and not dropped and prior["versions"]:
         print(f"[{cid}] versions.json: unchanged, still at "
               f"{prior['current_version']}")
