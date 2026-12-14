@@ -4,6 +4,12 @@
 #   bash build/publish.sh            # probe, then push everything
 #   bash build/publish.sh --dry-run  # show what would upload
 #
+# Single-collection layout (2026-12-14): the catalog root plus the one
+# `naip-basemap` collection (collection.json, README.md, AGENTS.md, styles/,
+# thumbnail.png, overview.tif, naip-stl.pmtiles). The former naip-2024/
+# naip-2025 reference collections were removed; `portolan push` only ever sees
+# what is on disk, so no further change is needed here when they go.
+#
 # As of 2026-12-13 the destination product does NOT exist yet: a PutObject to
 # s3://tge-labs/st-louis-naip returns `NoSuchBucket: bucket not found`. The
 # account exists and holds other products, so this is waiting on the product

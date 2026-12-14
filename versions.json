@@ -2,19 +2,6 @@
   "schema_version": "1.0.0",
   "catalog_id": "st-louis-naip",
   "created": "2026-12-13T20:47:42.755415+00:00",
-  "collections": {
-    "naip-2024": {
-      "updated": "2026-12-13T21:16:15.970281+00:00",
-      "current_version": "1.0.2",
-      "asset_count": 1,
-      "total_size_bytes": 72748
-    },
-    "naip-2025": {
-      "updated": "2026-12-13T21:16:16.078848+00:00",
-      "current_version": "1.0.2",
-      "asset_count": 1,
-      "total_size_bytes": 59212
-    }
-  },
-  "updated": "2026-12-13T21:16:16.078848+00:00"
+  "collections": {},
+  "updated": "2026-12-14T06:04:12Z"
 }

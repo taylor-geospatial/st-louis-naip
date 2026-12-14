@@ -1,10 +1,12 @@
 # AGENTS.md — naip-basemap
 
 One PMTiles archive holding the whole St. Louis region as RGB JPEG raster tiles,
-zoom 8–17, WebMercatorQuad. This is the **display** copy. For analysis, or for
-the near-infrared band, go to [naip-2024](../naip-2024/collection.json) and
-[naip-2025](../naip-2025/collection.json), which point at the full-resolution
-COGs.
+zoom 8–17, WebMercatorQuad. This is the **display** copy, and the only
+collection in this catalog. For analysis, or for the near-infrared band, this
+catalog does not carry the source DOQQs itself — see the catalog root's
+[AGENTS.md](../AGENTS.md), "Finding the source imagery", for how to locate and
+read them directly from nthh's STAC-GeoParquet index or the Planetary
+Computer's STAC API.
 
 ```
 https://data.source.coop/tge-labs/st-louis-naip/naip-basemap/naip-stl.pmtiles
@@ -67,10 +69,15 @@ pmtiles show "https://data.source.coop/tge-labs/st-louis-naip/naip-basemap/naip-
 
 ## How it was built, and what that costs you
 
-Each DOQQ was resampled to a common **0.6 m** grid in EPSG:26915 (reading the
-source COGs' overviews, so the build moved roughly a quarter of the 186 GiB the
-imagery collections reference), mosaicked as a VRT, then tiled with
-`gdal raster tile` to WebMercatorQuad JPEG and packed to PMTiles.
+Each of the 184 source DOQQs was resampled to a common **0.6 m** grid in
+EPSG:26915 (reading the source COGs' overviews, so the build moved roughly a
+quarter of the 186 GiB of full-resolution bytes), mosaicked as a VRT, then
+tiled with `gdal raster tile` to WebMercatorQuad JPEG and packed to PMTiles.
+The 184 source URLs are kept as a build manifest at
+[`build/doqq_urls.txt`](https://github.com/taylor-geospatial/st-louis-naip/blob/main/build/doqq_urls.txt)
+in the source repository, not as STAC items in this catalog — see the catalog
+root's [AGENTS.md](../AGENTS.md) for how to find those scenes (or any other
+NAIP scene) via STAC.
 
 Consequences worth knowing:
 

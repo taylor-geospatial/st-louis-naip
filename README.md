@@ -1,22 +1,10 @@
-# NAIP aerial imagery, St. Louis region
+# NAIP aerial basemap, St. Louis region
 
-![NAIP](https://img.shields.io/badge/NAIP-blue) ![aerial](https://img.shields.io/badge/aerial-blue) ![imagery](https://img.shields.io/badge/imagery-blue) ![orthophoto](https://img.shields.io/badge/orthophoto-blue) ![St. Louis](https://img.shields.io/badge/St._Louis-blue) ![Missouri](https://img.shields.io/badge/Missouri-blue) ![Illinois](https://img.shields.io/badge/Illinois-blue) ![USDA](https://img.shields.io/badge/USDA-blue) ![public domain](https://img.shields.io/badge/public_domain-blue)
+![NAIP](https://img.shields.io/badge/NAIP-blue) ![aerial](https://img.shields.io/badge/aerial-blue) ![imagery](https://img.shields.io/badge/imagery-blue) ![basemap](https://img.shields.io/badge/basemap-blue) ![PMTiles](https://img.shields.io/badge/PMTiles-blue) ![St. Louis](https://img.shields.io/badge/St._Louis-blue) ![Missouri](https://img.shields.io/badge/Missouri-blue) ![Illinois](https://img.shields.io/badge/Illinois-blue) ![USDA](https://img.shields.io/badge/USDA-blue) ![public domain](https://img.shields.io/badge/public_domain-blue)
 
-USDA National Agriculture Imagery Program (NAIP) coverage of the St. Louis metropolitan region: 184 Cloud-Optimized GeoTIFF DOQQs read in place from two public hosts, plus one JPEG raster PMTiles basemap of the whole region. Missouri was flown in 2024 at 30 cm, Illinois in 2025 at 60 cm; together they cover the region with no gaps. Every scene is offered twice — a small RGB JPEG copy for display and a four-band lossless copy carrying near-infrared — so no imagery bytes are rehosted here. Only the basemap is ours.
+The open-data aerial basemap for the St. Louis region: USDA NAIP imagery — Missouri flown 2024 at 30 cm, Illinois flown 2025 at 60 cm — mosaicked, reprojected to Web Mercator and tiled into one JPEG raster PMTiles archive, zoom 8-17. Public domain. This catalog holds exactly one collection, naip-basemap, because the hosted PMTiles is the one artifact unique to it. The 184 source DOQQs it was mosaicked from are already discoverable through nthh's national NAIP STAC-GeoParquet catalog, registered in the Portolan registry — see "Finding the source imagery" below.
 
 ## Collections
-
-### [NAIP 2024, Missouri side of the St. Louis region (30 cm)](st-louis-naip/naip-2024/)
-
-The 2024 National Agriculture Imagery Program flight over the Missouri
-side of the St. Louis region: 110 DOQQs at 30 cm ground sample distance,
-159.1 GiB of four-band (red, green, blue, near-infrar...
-
-### [NAIP 2025, Illinois side of the St. Louis region (60 cm)](st-louis-naip/naip-2025/)
-
-The 2025 National Agriculture Imagery Program flight over the Illinois
-side of the St. Louis region — the Metro East — 74 DOQQs at 60 cm ground sample
-distance, 27.2 GiB of four-band (red, green, b...
 
 ### [NAIP raster basemap for the St. Louis region (PMTiles, z8–z17)](st-louis-naip/naip-basemap/)
 
@@ -28,7 +16,7 @@ imagery mosaicked, reprojected to Web Mercator and tiled to JPEG at zoom
 
 **Spatial Extent**
 
-- West: -90.8146, South: 38.3108, East: -89.9347, North: 39.0017
+- West: -90.7500, South: 38.3500, East: -89.9500, North: 38.9500
 
 **Temporal Extent**
 
@@ -40,7 +28,22 @@ imagery mosaicked, reprojected to Web Mercator and tiled to JPEG at zoom
 
 ## Processing Notes
 
-DOQQ items were selected on 2026-12-13 with a STAC search against the Planetary Computer API (https://planetarycomputer.microsoft.com/api/stac/v1), collection `naip`, bbox -90.75,38.35,-89.95,38.95, taking the latest vintage available for each state: Missouri 2024 (110 DOQQs, 30 cm) and Illinois 2025 (74 DOQQs, 60 cm). The COGs are referenced in place, not copied, from two independent public hosts. The `data` assets point at the four-band DEFLATE originals on the Planetary Computer's `naip` container; the `visual` assets point at the same scenes as RGB JPEG COGs in the nthh/naip mirror on Source Cooperative (https://source.coop/nthh/naip), which the Portolan registry turned up and which holds exactly these 184 scenes for 12.8 GiB against 186 GiB. Both hosts were probed on 2026-12-13: an anonymous ranged GET returns 206 from a scrubbed environment, both send `Access-Control-Allow-Origin: *`, and both report `LAYOUT=COG` with six overview levels. The Planetary Computer hrefs carry no SAS token and its container is publicly listable, so the expiring-token problem that usually rules that host out does not apply here. A window read over the Gateway Arch returns identical pixels (mean 117.2) from either copy. Alternatives rejected: AWS `naip-analytic` and `naip-visualization` are requester-pays (anonymous reads 403); the USGS `prd-tnm` bucket carries no NAIP; and the USGS NAIP ImageServer is dynamic only, with no tile cache and `exportTilesAllowed: false`. Item geometry, projection and band metadata are carried through from the upstream STAC items; `file:size` on the `data` assets was measured with an HTTP HEAD, and `file:size` / `file:checksum` on the `visual` assets come from the nthh index. The `naip-basemap` PMTiles was built on a Slurm compute node: each DOQQ was resampled to a common 0.6 m RGB grid in EPSG:26915 (reading the COG overviews), mosaicked as a VRT with the 30 cm Missouri imagery ordered last so it wins in the ~22% of the region where the two state deliveries overlap, then tiled to WebMercatorQuad JPEG z8-z17 with `gdal raster tile` and packed to PMTiles. NAD83 to WGS 84 used the NOAA `us_noaa_mohpgn` / `us_noaa_ilhpgn` horizontal grids rather than PROJ's ballpark fallback.
+The 184 DOQQs this basemap was mosaicked from were selected with a STAC search against the Planetary Computer API (https://planetarycomputer.microsoft.com/api/stac/v1), collection `naip`, bbox -90.75,38.35,-89.95,38.95, taking the latest vintage available for each state: Missouri 2024 (110 DOQQs, 30 cm) and Illinois 2025 (74 DOQQs, 60 cm). The full list of 184 source URLs is kept as a build manifest, not as STAC item stubs, at `build/doqq_urls.txt` in the source repository — one `naipeuwest` blob URL per DOQQ, the input list `build/build_basemap.sh` fetches to regenerate the mosaic. Alternatives rejected for the fetch: AWS `naip-analytic` and `naip-visualization` are requester-pays (anonymous reads 403); the USGS `prd-tnm` bucket carries no NAIP; the USGS NAIP ImageServer is dynamic only, with no tile cache and `exportTilesAllowed: false`.
+
+The PMTiles was built on a Slurm compute node: each DOQQ was resampled to a common 0.6 m RGB grid in EPSG:26915 (reading the COG overviews, about 1/4 of the 186 GiB full-resolution bytes), mosaicked as a VRT with the 30 cm Missouri imagery ordered last so it wins in the ~22% of the region where the two state deliveries overlap, then tiled to WebMercatorQuad JPEG z8-z17 with `gdal raster tile` and packed to PMTiles. NAD83 to WGS 84 used the NOAA `us_noaa_mohpgn` / `us_noaa_ilhpgn` horizontal grids rather than PROJ's ballpark fallback.
+
+**Finding the source imagery.** This catalog used to carry two reference collections, `naip-2024` and `naip-2025`, of 184 item stubs pointing at the Planetary Computer and the nthh/naip mirror. They were removed on 2026-12-14 (architecture decision): a national NAIP STAC-GeoParquet index already exists and is registered in the Portolan registry, so duplicating its discovery here added nothing but drift risk. Three ways to find the DOQQs behind this basemap, or any other NAIP scene in the country: (a) nthh's data-publications NAIP catalog (https://nthh.github.io/data-publications/naip/collection.json) indexes the whole CONUS archive as STAC-GeoParquet — `naip.parquet` (https://data.source.coop/nthh/naip/stac/naip.parquet, 245,554 items incl. 5,018 in Missouri and 4,131 in Illinois, each with sha256, footprint, CRS and flight date), `naip-overviews.parquet` (https://data.source.coop/nthh/naip/stac/naip-overviews.parquet), and `naip.gti.fgb` (https://data.source.coop/nthh/naip/stac/naip.gti.fgb) — a GDAL tile index that opens the entire archive as one mosaic in GDAL or QGIS with no download. Query the index directly (run 2026-12-14; both counts and the 184 total were verified against the build manifest):
+
+    INSTALL spatial; LOAD spatial;
+    SELECT "naip:state", "naip:year", count(*) AS scenes
+    FROM read_parquet('https://data.source.coop/nthh/naip/stac/naip.parquet')
+    WHERE ST_Intersects(geometry, ST_GeomFromText(
+      'POLYGON((-90.75 38.35, -89.95 38.35, -89.95 38.95, -90.75 38.95, -90.75 38.35))'))
+    GROUP BY 1, 2 ORDER BY 1, 2;
+    -- il | 2025 | 74
+    -- mo | 2024 | 110
+
+That 184-row total is exactly this basemap's source list. (b) The Planetary Computer's own STAC API serves the 4-band analytic COGs directly — a bbox search against `collections=naip` with this region's bbox returns the same scenes (verified 2026-12-14: `GET https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=naip&bbox=-90.75,38.35,-89.95,38.95` returns features such as `il_m_3809012_ne_15_060_20250917`, each carrying `image` and `thumbnail` assets). (c) The Portolan registry (https://www.portolan-sdi.org, https://github.com/portolan-sdi/portolan-registry) is the place to discover both that catalog and others like it.
 
 
 ## Attribution

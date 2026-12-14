@@ -2,8 +2,8 @@
 build/out/
 
 # Large regenerable catalog assets. These are published to the bucket but kept
-# out of git: `build/make_thumbnails.py` rebuilds the overviews from the
-# referenced COGs, and `build/build_basemap.sh` rebuilds the PMTiles on Slurm.
+# out of git: `build/build_basemap.sh` + `build/make_basemap_collection.py`
+# rebuild the PMTiles and overview.tif on Slurm (see build/ for the pipeline).
 *.pmtiles
 overview.tif
 

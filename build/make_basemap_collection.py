@@ -11,6 +11,7 @@ import os
 import shutil
 import subprocess
 import sys
+from datetime import UTC, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "build", "out")
@@ -24,19 +25,22 @@ MINZ, MAXZ = 8, 17
 DESCRIPTION = f"""The whole St. Louis region as one raster basemap: USDA NAIP aerial
 imagery mosaicked, reprojected to Web Mercator and tiled to JPEG at zoom
 {MINZ}–{MAXZ} in a single PMTiles archive. One HTTP range-readable file, no tile
-server.
+server. This is the only collection in this catalog, and the hosted PMTiles is
+the one artifact unique to it.
 
-Built from the two imagery collections in this catalog —
-[naip-2024](../naip-2024/collection.json) (Missouri, 30 cm) and
-[naip-2025](../naip-2025/collection.json) (Illinois, 60 cm) — resampled to a
-common 0.6 m grid before tiling. The two state deliveries overlap by about 22%
-along the Mississippi; the 30 cm Missouri imagery is ordered last in the mosaic,
-so it is the one that renders where both cover the same ground.
+Built from 184 NAIP DOQQs — Missouri 2024 (30 cm) and Illinois 2025 (60 cm) —
+resampled to a common 0.6 m grid before tiling. The two state deliveries
+overlap by about 22% along the Mississippi; the 30 cm Missouri imagery is
+ordered last in the mosaic, so it is the one that renders where both cover the
+same ground. The 184-DOQQ source list is kept as a build manifest, not as STAC
+items, at `build/doqq_urls.txt` in the source repository; for discovering
+those scenes (or any other NAIP scene) via STAC, see [AGENTS.md](AGENTS.md),
+"Finding the source imagery".
 
 This is the display copy. It is **RGB only** — the near-infrared band is dropped —
 and it stops at z{MAXZ}, roughly 0.93 m/px. The 30 cm source supports about z19,
-so for anything needing full resolution, or the NIR band, read the COGs the
-imagery collections point at. See [AGENTS.md](AGENTS.md).
+so for anything needing full resolution, or the NIR band, read the source DOQQs
+directly (see AGENTS.md).
 
 NAIP is US public domain. Credit `USDA NAIP, public domain`."""
 
@@ -114,8 +118,9 @@ def main():
         "stac_extensions": [
             "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
             "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-            # required to declare the rel:pmtiles link (PTL-VIZ-003)
-            "https://stac-extensions.github.io/web-map-links/v1.2.0/schema.json",
+            # required to declare the rel:pmtiles link (PTL-VIZ-003); pinned at
+            # v1.3.0 per the Portolan extension registry (PTL-CNF-004).
+            "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
         ],
         "id": "naip-basemap",
         "title": "NAIP raster basemap for the St. Louis region (PMTiles, z8–z17)",
@@ -195,24 +200,96 @@ def main():
              "href": "https://www.fsa.usda.gov/programs-and-services/aerial-photography/imagery-programs/naip-imagery/",
              "type": "text/html",
              "title": "USDA FSA NAIP: the imagery this mosaic is built from"},
+            {"rel": "canonical",
+             "href": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip",
+             "type": "application/json",
+             "title": "Upstream STAC collection for NAIP (source of the 184 DOQQs this mosaic was built from)"},
             {"rel": "pmtiles", "href": "./naip-stl.pmtiles",
              "type": "application/vnd.pmtiles",
              "title": "NAIP St. Louis region basemap (PMTiles)",
-             # web-map-links v1.2.0 types pmtiles:layers as an array of
-             # strings, not objects.
+             # web-map-links types pmtiles:layers as an array of strings, not
+             # objects.
              "pmtiles:layers": ["naip"]},
-            {"rel": "related", "href": "../naip-2024/collection.json",
+            {"rel": "related",
+             "href": "https://nthh.github.io/data-publications/naip/collection.json",
              "type": "application/json",
-             "title": "The 30 cm Missouri imagery this was built from"},
-            {"rel": "related", "href": "../naip-2025/collection.json",
-             "type": "application/json",
-             "title": "The 60 cm Illinois imagery this was built from"},
+             "title": "nthh's national NAIP STAC-GeoParquet catalog (registered in "
+                      "the Portolan registry) - find the 184 source DOQQs this "
+                      "basemap was built from, or any other NAIP scene"},
+            {"rel": "via",
+             "href": "https://github.com/taylor-geospatial/st-louis-naip/blob/main/build/doqq_urls.txt",
+             "type": "text/plain",
+             "title": "Build manifest: the 184 source DOQQ URLs this mosaic was built from"},
         ],
     }
     coll["assets"] = {k: v for k, v in coll["assets"].items() if v}
     json.dump(coll, open(os.path.join(CDIR, "collection.json"), "w"), indent=2)
     print(f"naip-basemap: pmtiles {os.path.getsize(pm)/1024**3:.2f} GiB, "
           f"style + {len(coll['assets'])} assets")
+
+    write_versions(coll["assets"])
+
+
+# `portolan push` discovers a collection by finding `<collection>/versions.json`
+# (portolan_cli.sync.push.discover_collections rglobs for that filename); a
+# collection with none is invisible to `portolan push` and silently skipped -
+# including, if it is the catalog's only collection, the root catalog.json/
+# README.md/AGENTS.md, which push also declines to upload when it finds zero
+# collections. naip-basemap never went through `portolan add`, so it never
+# got one. This writes it, tracking the four binary/generated collection
+# assets (collection.json, README.md and AGENTS.md are STAC documents, synced
+# unconditionally and never go in here) so `portolan push` can find and
+# version this collection. Schema matches portolan_core.versions.VersionsFile;
+# re-running this is idempotent - unchanged assets do not bump the version.
+def write_versions(assets):
+    vpath = os.path.join(CDIR, "versions.json")
+    # href -> {sha256, size_bytes} from the asset dict (file:checksum is the
+    # multihash "1220" + sha256 hex; versions.json wants the raw hex). hrefs
+    # are relative to the CATALOG ROOT, not this collection dir - push
+    # resolves them as `catalog_root / href` (see naip-2024/versions.json's
+    # prior convention, "naip-2024/items.parquet").
+    current = {
+        href: {
+            "sha256": asset["file:checksum"].removeprefix("1220"),
+            "size_bytes": asset["file:size"],
+            "href": href,
+        }
+        for href, asset in (
+            ("naip-basemap/" + a["href"].lstrip("./"), a) for a in assets.values()
+        )
+    }
+
+    prior = {"spec_version": "1.0.0", "current_version": None, "versions": []}
+    if os.path.exists(vpath):
+        prior = json.load(open(vpath))
+
+    prior_assets = prior["versions"][-1]["assets"] if prior["versions"] else {}
+    changed = sorted(
+        href for href, a in current.items()
+        if prior_assets.get(href, {}).get("sha256") != a["sha256"]
+    )
+    if not changed and prior["versions"]:
+        print(f"versions.json: unchanged, still at {prior['current_version']}")
+        return
+
+    major, minor, patch = (
+        tuple(int(p) for p in prior["current_version"].split("."))
+        if prior["current_version"] else (1, 0, -1)
+    )
+    next_version = f"{major}.{minor}.{patch + 1}"
+    prior["versions"].append({
+        "version": next_version,
+        "created": UPDATED if not prior["versions"]
+                   else datetime.now(UTC).isoformat().replace("+00:00", "Z"),
+        "breaking": False,
+        "assets": current,
+        "changes": changed or sorted(current),
+        "message": "naip-basemap collection assets (PMTiles, overview COG, "
+                   "thumbnail, style)",
+    })
+    prior["current_version"] = next_version
+    json.dump(prior, open(vpath, "w"), indent=2)
+    print(f"versions.json: {next_version}, tracking {len(current)} asset(s)")
 
 
 if __name__ == "__main__":

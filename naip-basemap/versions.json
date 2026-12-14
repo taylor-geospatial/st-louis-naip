@@ -1,0 +1,40 @@
+{
+  "spec_version": "1.0.0",
+  "current_version": "1.0.0",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "created": "2026-12-13T20:40:00Z",
+      "breaking": false,
+      "assets": {
+        "naip-basemap/overview.tif": {
+          "sha256": "c3e14d7e5d8ba68e8189d7e053d251fde998f5cbc000e293527733a6ab7ce89e",
+          "size_bytes": 26369975,
+          "href": "naip-basemap/overview.tif"
+        },
+        "naip-basemap/naip-stl.pmtiles": {
+          "sha256": "091af79b3b78faed8692dfcc972197811388246a3bebb94f931c17b06b365b42",
+          "size_bytes": 2481612811,
+          "href": "naip-basemap/naip-stl.pmtiles"
+        },
+        "naip-basemap/thumbnail.png": {
+          "sha256": "b15e45a29cf71ed11fb0be1a9ae341235cb67dfeb6f23001d3539cc44f181fcc",
+          "size_bytes": 2047939,
+          "href": "naip-basemap/thumbnail.png"
+        },
+        "naip-basemap/styles/aerial.json": {
+          "sha256": "06b619cb36415e1094ac0c5802dcf7a726eac5b55d58b81a44e07d606b6c854e",
+          "size_bytes": 670,
+          "href": "naip-basemap/styles/aerial.json"
+        }
+      },
+      "changes": [
+        "naip-basemap/naip-stl.pmtiles",
+        "naip-basemap/overview.tif",
+        "naip-basemap/styles/aerial.json",
+        "naip-basemap/thumbnail.png"
+      ],
+      "message": "naip-basemap collection assets (PMTiles, overview COG, thumbnail, style)"
+    }
+  ]
+}

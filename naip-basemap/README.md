@@ -3,23 +3,26 @@
 The whole St. Louis region as one raster basemap: USDA NAIP aerial
 imagery mosaicked, reprojected to Web Mercator and tiled to JPEG at zoom
 8–17 in a single PMTiles archive. One HTTP range-readable file, no tile
-server.
+server. This is the only collection in this catalog, and the hosted PMTiles is
+the one artifact unique to it.
 
-Built from the two imagery collections in this catalog —
-[naip-2024](../naip-2024/collection.json) (Missouri, 30 cm) and
-[naip-2025](../naip-2025/collection.json) (Illinois, 60 cm) — resampled to a
-common 0.6 m grid before tiling. The two state deliveries overlap by about 22%
-along the Mississippi; the 30 cm Missouri imagery is ordered last in the mosaic,
-so it is the one that renders where both cover the same ground.
+Built from 184 NAIP DOQQs — Missouri 2024 (30 cm) and Illinois 2025 (60 cm) —
+resampled to a common 0.6 m grid before tiling. The two state deliveries
+overlap by about 22% along the Mississippi; the 30 cm Missouri imagery is
+ordered last in the mosaic, so it is the one that renders where both cover the
+same ground. The 184-DOQQ source list is kept as a build manifest, not as STAC
+items, at `build/doqq_urls.txt` in the source repository; for discovering
+those scenes (or any other NAIP scene) via STAC, see [AGENTS.md](AGENTS.md),
+"Finding the source imagery".
 
 This is the display copy. It is **RGB only** — the near-infrared band is dropped —
 and it stops at z17, roughly 0.93 m/px. The 30 cm source supports about z19,
-so for anything needing full resolution, or the NIR band, read the COGs the
-imagery collections point at. See [AGENTS.md](AGENTS.md).
+so for anything needing full resolution, or the NIR band, read the source DOQQs
+directly (see AGENTS.md).
 
 NAIP is US public domain. Credit `USDA NAIP, public domain`.
 
-![NAIP](https://img.shields.io/badge/NAIP-blue) ![aerial](https://img.shields.io/badge/aerial-blue) ![imagery](https://img.shields.io/badge/imagery-blue) ![orthophoto](https://img.shields.io/badge/orthophoto-blue) ![St. Louis](https://img.shields.io/badge/St._Louis-blue) ![Missouri](https://img.shields.io/badge/Missouri-blue) ![Illinois](https://img.shields.io/badge/Illinois-blue) ![USDA](https://img.shields.io/badge/USDA-blue) ![public domain](https://img.shields.io/badge/public_domain-blue)
+![NAIP](https://img.shields.io/badge/NAIP-blue) ![aerial](https://img.shields.io/badge/aerial-blue) ![imagery](https://img.shields.io/badge/imagery-blue) ![basemap](https://img.shields.io/badge/basemap-blue) ![PMTiles](https://img.shields.io/badge/PMTiles-blue) ![St. Louis](https://img.shields.io/badge/St._Louis-blue) ![Missouri](https://img.shields.io/badge/Missouri-blue) ![Illinois](https://img.shields.io/badge/Illinois-blue) ![USDA](https://img.shields.io/badge/USDA-blue) ![public domain](https://img.shields.io/badge/public_domain-blue)
 
 ## Spatial Coverage
 
@@ -62,7 +65,22 @@ with rasterio.open("image.tif") as src:
 
 ## Processing Notes
 
-DOQQ items were selected on 2026-12-13 with a STAC search against the Planetary Computer API (https://planetarycomputer.microsoft.com/api/stac/v1), collection `naip`, bbox -90.75,38.35,-89.95,38.95, taking the latest vintage available for each state: Missouri 2024 (110 DOQQs, 30 cm) and Illinois 2025 (74 DOQQs, 60 cm). The COGs are referenced in place, not copied, from two independent public hosts. The `data` assets point at the four-band DEFLATE originals on the Planetary Computer's `naip` container; the `visual` assets point at the same scenes as RGB JPEG COGs in the nthh/naip mirror on Source Cooperative (https://source.coop/nthh/naip), which the Portolan registry turned up and which holds exactly these 184 scenes for 12.8 GiB against 186 GiB. Both hosts were probed on 2026-12-13: an anonymous ranged GET returns 206 from a scrubbed environment, both send `Access-Control-Allow-Origin: *`, and both report `LAYOUT=COG` with six overview levels. The Planetary Computer hrefs carry no SAS token and its container is publicly listable, so the expiring-token problem that usually rules that host out does not apply here. A window read over the Gateway Arch returns identical pixels (mean 117.2) from either copy. Alternatives rejected: AWS `naip-analytic` and `naip-visualization` are requester-pays (anonymous reads 403); the USGS `prd-tnm` bucket carries no NAIP; and the USGS NAIP ImageServer is dynamic only, with no tile cache and `exportTilesAllowed: false`. Item geometry, projection and band metadata are carried through from the upstream STAC items; `file:size` on the `data` assets was measured with an HTTP HEAD, and `file:size` / `file:checksum` on the `visual` assets come from the nthh index. The `naip-basemap` PMTiles was built on a Slurm compute node: each DOQQ was resampled to a common 0.6 m RGB grid in EPSG:26915 (reading the COG overviews), mosaicked as a VRT with the 30 cm Missouri imagery ordered last so it wins in the ~22% of the region where the two state deliveries overlap, then tiled to WebMercatorQuad JPEG z8-z17 with `gdal raster tile` and packed to PMTiles. NAD83 to WGS 84 used the NOAA `us_noaa_mohpgn` / `us_noaa_ilhpgn` horizontal grids rather than PROJ's ballpark fallback.
+The 184 DOQQs this basemap was mosaicked from were selected with a STAC search against the Planetary Computer API (https://planetarycomputer.microsoft.com/api/stac/v1), collection `naip`, bbox -90.75,38.35,-89.95,38.95, taking the latest vintage available for each state: Missouri 2024 (110 DOQQs, 30 cm) and Illinois 2025 (74 DOQQs, 60 cm). The full list of 184 source URLs is kept as a build manifest, not as STAC item stubs, at `build/doqq_urls.txt` in the source repository — one `naipeuwest` blob URL per DOQQ, the input list `build/build_basemap.sh` fetches to regenerate the mosaic. Alternatives rejected for the fetch: AWS `naip-analytic` and `naip-visualization` are requester-pays (anonymous reads 403); the USGS `prd-tnm` bucket carries no NAIP; the USGS NAIP ImageServer is dynamic only, with no tile cache and `exportTilesAllowed: false`.
+
+The PMTiles was built on a Slurm compute node: each DOQQ was resampled to a common 0.6 m RGB grid in EPSG:26915 (reading the COG overviews, about 1/4 of the 186 GiB full-resolution bytes), mosaicked as a VRT with the 30 cm Missouri imagery ordered last so it wins in the ~22% of the region where the two state deliveries overlap, then tiled to WebMercatorQuad JPEG z8-z17 with `gdal raster tile` and packed to PMTiles. NAD83 to WGS 84 used the NOAA `us_noaa_mohpgn` / `us_noaa_ilhpgn` horizontal grids rather than PROJ's ballpark fallback.
+
+**Finding the source imagery.** This catalog used to carry two reference collections, `naip-2024` and `naip-2025`, of 184 item stubs pointing at the Planetary Computer and the nthh/naip mirror. They were removed on 2026-12-14 (architecture decision): a national NAIP STAC-GeoParquet index already exists and is registered in the Portolan registry, so duplicating its discovery here added nothing but drift risk. Three ways to find the DOQQs behind this basemap, or any other NAIP scene in the country: (a) nthh's data-publications NAIP catalog (https://nthh.github.io/data-publications/naip/collection.json) indexes the whole CONUS archive as STAC-GeoParquet — `naip.parquet` (https://data.source.coop/nthh/naip/stac/naip.parquet, 245,554 items incl. 5,018 in Missouri and 4,131 in Illinois, each with sha256, footprint, CRS and flight date), `naip-overviews.parquet` (https://data.source.coop/nthh/naip/stac/naip-overviews.parquet), and `naip.gti.fgb` (https://data.source.coop/nthh/naip/stac/naip.gti.fgb) — a GDAL tile index that opens the entire archive as one mosaic in GDAL or QGIS with no download. Query the index directly (run 2026-12-14; both counts and the 184 total were verified against the build manifest):
+
+    INSTALL spatial; LOAD spatial;
+    SELECT "naip:state", "naip:year", count(*) AS scenes
+    FROM read_parquet('https://data.source.coop/nthh/naip/stac/naip.parquet')
+    WHERE ST_Intersects(geometry, ST_GeomFromText(
+      'POLYGON((-90.75 38.35, -89.95 38.35, -89.95 38.95, -90.75 38.95, -90.75 38.35))'))
+    GROUP BY 1, 2 ORDER BY 1, 2;
+    -- il | 2025 | 74
+    -- mo | 2024 | 110
+
+That 184-row total is exactly this basemap's source list. (b) The Planetary Computer's own STAC API serves the 4-band analytic COGs directly — a bbox search against `collections=naip` with this region's bbox returns the same scenes (verified 2026-12-14: `GET https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=naip&bbox=-90.75,38.35,-89.95,38.95` returns features such as `il_m_3809012_ne_15_060_20250917`, each carrying `image` and `thumbnail` assets). (c) The Portolan registry (https://www.portolan-sdi.org, https://github.com/portolan-sdi/portolan-registry) is the place to discover both that catalog and others like it.
 
 
 ## Attribution
@@ -79,7 +97,7 @@ TGE Labs
 
 ## Known Issues
 
-`portolan check` reports one error against `naip-basemap` that cannot be fixed without inventing data: PTL-AST-009 (spec PORTO-FMT-062), "PMTiles asset 'pmtiles' has no GeoParquet reference in its collection". The rule assumes a PMTiles archive renders vector GeoParquet owned by the same collection — `rashid_core.rules.assets._has_geoparquet_reference` requires an asset of type `application/vnd.apache.parquet` — and has no exemption for a raster tileset. This PMTiles holds JPEG raster tiles; there is no GeoParquet behind it and there cannot be. The collection does carry a raster `data` asset (`overview.tif`, the 10 m regional mosaic). This should be reported to the Portolan spec/rashid maintainers rather than worked around here. The `data` assets carry no `file:checksum`: hashing 186 GiB of bytes hosted by someone else would assert a guarantee that breaks the moment they republish. The `visual` assets do carry checksums, taken from the nthh mirror's own published index. The two state deliveries are different vintages and different resolutions: Missouri is 2024 at 30 cm, Illinois is 2025 at 60 cm. The seam runs along the Mississippi, so the Metro East reads visibly softer than the Missouri side and is a year newer. NAIP is leaf-on summer/autumn imagery, so tree canopy hides streets and buildings in parts of the region. The fourth (near-infrared) band is present in every referenced COG but is dropped from the basemap, which is RGB only. The basemap stops at z17 (about 0.93 m/px); the 30 cm source supports roughly z19, so zooming past z17 in a map client upsamples.
+`portolan check` reports one error against `naip-basemap` that cannot be fixed without inventing data: PTL-AST-009 (spec PORTO-FMT-062), "PMTiles asset 'pmtiles' has no GeoParquet reference in its collection". The rule assumes a PMTiles archive renders vector GeoParquet owned by the same collection — `rashid_core.rules.assets._has_geoparquet_reference` requires an asset of type `application/vnd.apache.parquet` — and has no exemption for a raster tileset. This PMTiles holds JPEG raster tiles; there is no GeoParquet behind it and there cannot be. The collection does carry a raster `data` asset (`overview.tif`, the 10 m regional mosaic). This should be reported to the Portolan spec/rashid maintainers rather than worked around here. The two state deliveries are different vintages and different resolutions: Missouri is 2024 at 30 cm, Illinois is 2025 at 60 cm. The seam runs along the Mississippi, so the Metro East reads visibly softer than the Missouri side and is a year newer. NAIP is leaf-on summer/autumn imagery, so tree canopy hides streets and buildings in parts of the region. The fourth (near-infrared) band is present in every source DOQQ but is dropped from the basemap, which is RGB only. The basemap stops at z17 (about 0.93 m/px); the 30 cm source supports roughly z19, so zooming past z17 in a map client upsamples.
 
 
 ---

@@ -4,11 +4,11 @@
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://stac-extensions.github.io/web-map-links/v1.2.0/schema.json"
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "id": "naip-basemap",
   "title": "NAIP raster basemap for the St. Louis region (PMTiles, z8\u2013z17)",
-  "description": "The whole St. Louis region as one raster basemap: USDA NAIP aerial\nimagery mosaicked, reprojected to Web Mercator and tiled to JPEG at zoom\n8\u201317 in a single PMTiles archive. One HTTP range-readable file, no tile\nserver.\n\nBuilt from the two imagery collections in this catalog \u2014\n[naip-2024](../naip-2024/collection.json) (Missouri, 30 cm) and\n[naip-2025](../naip-2025/collection.json) (Illinois, 60 cm) \u2014 resampled to a\ncommon 0.6 m grid before tiling. The two state deliveries overlap by about 22%\nalong the Mississippi; the 30 cm Missouri imagery is ordered last in the mosaic,\nso it is the one that renders where both cover the same ground.\n\nThis is the display copy. It is **RGB only** \u2014 the near-infrared band is dropped \u2014\nand it stops at z17, roughly 0.93 m/px. The 30 cm source supports about z19,\nso for anything needing full resolution, or the NIR band, read the COGs the\nimagery collections point at. See [AGENTS.md](AGENTS.md).\n\nNAIP is US public domain. Credit `USDA NAIP, public domain`.",
+  "description": "The whole St. Louis region as one raster basemap: USDA NAIP aerial\nimagery mosaicked, reprojected to Web Mercator and tiled to JPEG at zoom\n8\u201317 in a single PMTiles archive. One HTTP range-readable file, no tile\nserver. This is the only collection in this catalog, and the hosted PMTiles is\nthe one artifact unique to it.\n\nBuilt from 184 NAIP DOQQs \u2014 Missouri 2024 (30 cm) and Illinois 2025 (60 cm) \u2014\nresampled to a common 0.6 m grid before tiling. The two state deliveries\noverlap by about 22% along the Mississippi; the 30 cm Missouri imagery is\nordered last in the mosaic, so it is the one that renders where both cover the\nsame ground. The 184-DOQQ source list is kept as a build manifest, not as STAC\nitems, at `build/doqq_urls.txt` in the source repository; for discovering\nthose scenes (or any other NAIP scene) via STAC, see [AGENTS.md](AGENTS.md),\n\"Finding the source imagery\".\n\nThis is the display copy. It is **RGB only** \u2014 the near-infrared band is dropped \u2014\nand it stops at z17, roughly 0.93 m/px. The 30 cm source supports about z19,\nso for anything needing full resolution, or the NIR band, read the source DOQQs\ndirectly (see AGENTS.md).\n\nNAIP is US public domain. Credit `USDA NAIP, public domain`.",
   "keywords": [
     "NAIP",
     "aerial",
@@ -159,6 +159,12 @@
       "title": "USDA FSA NAIP: the imagery this mosaic is built from"
     },
     {
+      "rel": "canonical",
+      "href": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip",
+      "type": "application/json",
+      "title": "Upstream STAC collection for NAIP (source of the 184 DOQQs this mosaic was built from)"
+    },
+    {
       "rel": "pmtiles",
       "href": "./naip-stl.pmtiles",
       "type": "application/vnd.pmtiles",
@@ -169,15 +175,15 @@
     },
     {
       "rel": "related",
-      "href": "../naip-2024/collection.json",
+      "href": "https://nthh.github.io/data-publications/naip/collection.json",
       "type": "application/json",
-      "title": "The 30 cm Missouri imagery this was built from"
+      "title": "nthh's national NAIP STAC-GeoParquet catalog (registered in the Portolan registry) - find the 184 source DOQQs this basemap was built from, or any other NAIP scene"
     },
     {
-      "rel": "related",
-      "href": "../naip-2025/collection.json",
-      "type": "application/json",
-      "title": "The 60 cm Illinois imagery this was built from"
+      "rel": "via",
+      "href": "https://github.com/taylor-geospatial/st-louis-naip/blob/main/build/doqq_urls.txt",
+      "type": "text/plain",
+      "title": "Build manifest: the 184 source DOQQ URLs this mosaic was built from"
     }
   ]
 }
