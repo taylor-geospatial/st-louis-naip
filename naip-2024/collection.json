@@ -203,12 +203,6 @@
     },
     {
       "rel": "related",
-      "href": "../naip-basemap/collection.json",
-      "type": "application/json",
-      "title": "The web basemap built from this imagery"
-    },
-    {
-      "rel": "related",
       "href": "https://source.coop/nthh/naip",
       "type": "text/html",
       "title": "nthh/naip: the CONUS RGB JPEG COG mirror the `visual` assets come from"

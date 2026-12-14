@@ -2,7 +2,7 @@
   "type": "Catalog",
   "id": "st-louis-naip",
   "stac_version": "1.1.0",
-  "description": "USDA NAIP aerial imagery covering the St. Louis metropolitan region, public domain: 184 DOQQs referenced in place as Cloud-Optimized GeoTIFFs (2024 Missouri at 30 cm, 2025 Illinois at 60 cm), each collection with a GeoParquet item mirror and a 10 m overview COG, plus one JPEG raster PMTiles basemap for the whole region at zoom 8-17. For NAIP scenes outside this region, see nthh's national NAIP STAC-GeoParquet catalog and the Portolan registry (AGENTS.md, 'Finding the source imagery').",
+  "description": "USDA NAIP aerial imagery covering the St. Louis metropolitan region, public domain: 184 DOQQs referenced in place as Cloud-Optimized GeoTIFFs (2024 Missouri at 30 cm, 2025 Illinois at 60 cm), each collection with a GeoParquet item mirror and a 10 m overview COG. For NAIP scenes outside this region, see nthh's national NAIP STAC-GeoParquet catalog and the Portolan registry (AGENTS.md, 'Finding the source imagery').",
   "links": [
     {
       "rel": "root",
@@ -75,12 +75,6 @@
       "href": "./naip-2025/collection.json",
       "type": "application/json",
       "title": "NAIP 2025, Illinois side of the St. Louis region (60 cm)"
-    },
-    {
-      "rel": "child",
-      "href": "./naip-basemap/collection.json",
-      "type": "application/json",
-      "title": "NAIP raster basemap for the St. Louis region (PMTiles, z8-z17)"
     }
   ],
   "title": "NAIP aerial imagery, St. Louis region",

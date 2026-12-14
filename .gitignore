@@ -4,10 +4,8 @@ __pycache__/
 *.pyc
 
 # Large regenerable catalog assets. These are published to the bucket but kept
-# out of git (~73 MB of COGs plus a 2.3 GiB PMTiles; this catalog is a thin,
-# disposable wrapper and should not carry them in history):
-#   - naip-basemap/naip-stl.pmtiles, naip-basemap/overview.tif:
-#     `build/build_basemap.sh` + `build/make_basemap_collection.py`, on Slurm.
+# out of git (47 MB of COGs; this catalog is a thin, disposable wrapper and
+# should not carry them in history):
 #   - naip-2024/overview.tif, naip-2025/overview.tif:
 #     `build/make_thumbnails.py`, from the per-item `visual` COGs.
 #
@@ -20,8 +18,12 @@ __pycache__/
 # WITHOUT rebuilding publishes a catalog whose overview assets 404, which
 # costs tiles.portolan-sdi.org the entire z0-z11 half of the seamless mosaic,
 # silently (see build/make_thumbnails.py's module docstring).
-*.pmtiles
 overview.tif
+
+# Nothing in this catalog is a PMTiles archive any more (naip-basemap was
+# removed 2026-12-14), but keep the guard: a stray multi-gigabyte tileset
+# committed by accident is not something you can take back out of history.
+*.pmtiles
 
 # GDAL in-progress temp files (overview.tif_<pid>_<n>)
 *.tif_*
