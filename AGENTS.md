@@ -1,4 +1,4 @@
-# AGENTS.md — NAIP aerial basemap, St. Louis region
+# AGENTS.md — NAIP aerial imagery, St. Louis region
 
 Practical notes for agents and LLMs working with this catalog. The
 [README](README.md) covers what the data is; this covers how to get at it
@@ -6,26 +6,38 @@ without wasting requests.
 
 ## Overview
 
-This catalog holds **one collection**: [`naip-basemap`](naip-basemap/collection.json),
-a single RGB JPEG raster PMTiles archive, zoom 8–17, covering the St. Louis
-metro (bbox `-90.75, 38.35, -89.95, 38.95`). It is built from 184 USDA NAIP
+This catalog holds **three collections**, all covering the St. Louis metro
+(bbox `-90.75, 38.35, -89.95, 38.95`), built from the same 184 USDA NAIP
 DOQQs — Missouri flown 2024 at 30 cm, Illinois (Metro East) flown 2025 at
-60 cm — mosaicked, reprojected to Web Mercator, and tiled to JPEG.
+60 cm:
 
-**This catalog hosts no source imagery, and no longer carries item stubs for
-it either.** Until 2026-12-14 it also published `naip-2024` and `naip-2025`,
-two reference collections of 184 item stubs pointing at the Planetary
-Computer and the nthh/naip mirror — exactly the DOQQs the basemap is built
-from. They were removed: nthh's national NAIP STAC-GeoParquet catalog already
-indexes every NAIP scene in the country (registered in the Portolan
-registry), so duplicating that discovery here was pure drift risk for zero
-unique value. The one thing unique to this catalog is the hosted PMTiles
-itself. If you want the source DOQQs — for analysis, the near-infrared band,
-or any NAIP scene outside this region — read on.
+- [`naip-2024`](naip-2024/collection.json) — 110 Missouri DOQQs at 30 cm,
+  referenced in place. Item stubs plus `items.parquet`, a STAC-GeoParquet
+  item mirror (role `collection-mirror`), plus a 10 m `overview.tif`.
+- [`naip-2025`](naip-2025/collection.json) — 74 Illinois DOQQs at 60 cm,
+  same shape. Straddles UTM 15N/16N: 11 items are EPSG:26916, the rest
+  EPSG:26915.
+- [`naip-basemap`](naip-basemap/collection.json) — the same imagery
+  mosaicked, reprojected to Web Mercator and tiled into one RGB JPEG raster
+  PMTiles archive, zoom 8–17.
+
+**This catalog hosts no source imagery.** `naip-2024`/`naip-2025` are
+reference collections: every item points at bytes someone else serves — the
+Planetary Computer for the 4-band originals (`data`), the nthh/naip mirror on
+data.source.coop for the small RGB renditions (`visual`). Only the PMTiles,
+the two overview COGs and the item mirrors are this catalog's own bytes.
+
+Those two collections were briefly removed on 2026-12-14 as duplicating
+discovery nthh's national NAIP STAC-GeoParquet catalog already provides, and
+restored the same day: their item mirrors are what tiles.portolan-sdi.org
+builds this region's seamless COG mosaic from, so the duplication is accepted
+for as long as this wrapper exists. For any NAIP scene **outside** this
+region, or the near-infrared band nationally, the national index is still the
+right entry point — read on.
 
 ## Finding the source imagery
 
-Three routes to the DOQQs this basemap was built from, or to any other NAIP
+Three routes to the DOQQs this catalog references, or to any other NAIP
 scene in the United States:
 
 ### (a) nthh's national NAIP STAC-GeoParquet catalog (registered in the Portolan registry)

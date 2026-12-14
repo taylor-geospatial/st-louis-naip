@@ -4,11 +4,14 @@
 #   bash build/publish.sh            # probe, then push everything
 #   bash build/publish.sh --dry-run  # show what would upload
 #
-# Single-collection layout (2026-12-14): the catalog root plus the one
-# `naip-basemap` collection (collection.json, README.md, AGENTS.md, styles/,
-# thumbnail.png, overview.tif, naip-stl.pmtiles). The former naip-2024/
-# naip-2025 reference collections were removed; `portolan push` only ever sees
-# what is on disk, so no further change is needed here when they go.
+# Three-collection layout (2026-12-14, restored): the catalog root plus
+# `naip-2024` and `naip-2025` (collection.json, README.md, AGENTS.md, 184 item
+# stubs, items.parquet, thumbnail.png, overview.tif) and `naip-basemap`
+# (collection.json, README.md, AGENTS.md, styles/, thumbnail.png, overview.tif,
+# naip-stl.pmtiles). `portolan push` only ever sees what is on disk and what
+# each collection's versions.json tracks, so nothing here changes with the
+# layout -- but the two overview.tif files are gitignored, so RUN
+# `build/make_thumbnails.py` BEFORE pushing a fresh checkout (see .gitignore).
 #
 # As of 2026-12-13 the destination product does NOT exist yet: a PutObject to
 # s3://tge-labs/st-louis-naip returns `NoSuchBucket: bucket not found`. The
