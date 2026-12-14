@@ -1,0 +1,172 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/eo/v2.0.0/schema.json"
+  ],
+  "id": "mo_m_3809036_se_15_30_20241003",
+  "collection": "naip-2024",
+  "bbox": [
+    -90.564739,
+    38.373573,
+    -90.497705,
+    38.438927
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -90.499912,
+          38.373573
+        ],
+        [
+          -90.497705,
+          38.437559
+        ],
+        [
+          -90.56259,
+          38.438927
+        ],
+        [
+          -90.564739,
+          38.374938
+        ],
+        [
+          -90.499912,
+          38.373573
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "datetime": "2024-10-03T16:00:00.000000Z",
+    "gsd": 0.3,
+    "proj:code": "EPSG:26915",
+    "proj:shape": [
+      23689,
+      18893
+    ],
+    "proj:transform": [
+      0.3,
+      0.0,
+      712731.050689,
+      0.0,
+      -0.3,
+      4257330.723248,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "proj:bbox": [
+      712731.050689,
+      4250224.023248,
+      718398.9506890001,
+      4257330.723248
+    ],
+    "naip:year": "2024",
+    "naip:state": "mo"
+  },
+  "assets": {
+    "data": {
+      "href": "https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809036_SE_15_30_20241003.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "NAIP 2024 DOQQ mo_m_3809036_se_15_30_20241003 (30 cm, RGB+NIR)",
+      "description": "Cloud-Optimized GeoTIFF, read in place from the Planetary Computer's public blob store. Anonymous, range-readable, CORS-open; no token needed.",
+      "roles": [
+        "data"
+      ],
+      "gsd": 0.3,
+      "file:size": 1659695878,
+      "eo:bands": [
+        {
+          "name": "Red",
+          "common_name": "red"
+        },
+        {
+          "name": "Green",
+          "common_name": "green"
+        },
+        {
+          "name": "Blue",
+          "common_name": "blue"
+        },
+        {
+          "name": "NIR",
+          "common_name": "nir",
+          "description": "near-infrared"
+        }
+      ],
+      "alternate": {
+        "azure": {
+          "href": "az://naip/v002/mo/2024/mo_030cm_2024/38090/m_3809036_SE_15_30_20241003.tif",
+          "title": "Azure Blob, anonymous, West Europe (naipeuwest)"
+        }
+      }
+    },
+    "visual": {
+      "href": "https://data.source.coop/nthh/naip/mo/2024/30cm/rgb/38090/m_3809036_SE_15_30_20241003.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "NAIP 2024 DOQQ mo_m_3809036_se_15_30_20241003 (30 cm, RGB, JPEG)",
+      "description": "The same scene at the same full resolution, RGB only and YCbCr JPEG compressed: about 100 MB instead of 1.5 GB. Read this one for display or a quick look; read `data` for the near-infrared band or lossless pixels. Hosted on Source Cooperative by the nthh/naip mirror.",
+      "roles": [
+        "visual",
+        "overview"
+      ],
+      "gsd": 0.3,
+      "file:size": 123560405,
+      "file:checksum": "12203c1f3e678d818e8a4f858ecdf891338ddb399d5e552c313d15ff1c33ae8e8b4b",
+      "eo:bands": [
+        {
+          "name": "Red",
+          "common_name": "red"
+        },
+        {
+          "name": "Green",
+          "common_name": "green"
+        },
+        {
+          "name": "Blue",
+          "common_name": "blue"
+        }
+      ]
+    },
+    "thumbnail": {
+      "href": "https://naipeuwest.blob.core.windows.net/naip/v002/mo/2024/mo_030cm_2024/38090/m_3809036_SE_15_30_20241003.200.jpg",
+      "type": "image/jpeg",
+      "title": "DOQQ mo_m_3809036_se_15_30_20241003: 200 px preview",
+      "description": "200 px JPEG preview of this DOQQ, generated upstream. For catalog browsers and eyeballing coverage, not analysis.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 12669,
+      "file:checksum": "122076fdbd5d2146594a4361d53f5d4c59141d428f5f6ed989cd710c2a2be6823ae5"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "via",
+      "href": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/mo_m_3809036_SE_15_30_20241003",
+      "type": "application/geo+json",
+      "title": "Upstream STAC item on the Planetary Computer"
+    }
+  ]
+}

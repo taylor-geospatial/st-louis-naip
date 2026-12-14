@@ -2,8 +2,22 @@
 build/out/
 
 # Large regenerable catalog assets. These are published to the bucket but kept
-# out of git: `build/build_basemap.sh` + `build/make_basemap_collection.py`
-# rebuild the PMTiles and overview.tif on Slurm (see build/ for the pipeline).
+# out of git (~73 MB of COGs plus a 2.3 GiB PMTiles; this catalog is a thin,
+# disposable wrapper and should not carry them in history):
+#   - naip-basemap/naip-stl.pmtiles, naip-basemap/overview.tif:
+#     `build/build_basemap.sh` + `build/make_basemap_collection.py`, on Slurm.
+#   - naip-2024/overview.tif, naip-2025/overview.tif:
+#     `build/make_thumbnails.py`, from the per-item `visual` COGs.
+#
+# BEING IGNORED HERE IS NOT THE SAME AS BEING UNPUBLISHED. Each one is tracked
+# in its collection's versions.json, which is what `portolan push` uploads from
+# -- an asset absent from that file is never published however correctly
+# collection.json describes it. So after a fresh clone the sequence is: rebuild
+# (the scripts above, which also refresh file:size/file:checksum and bump
+# versions.json), then `bash build/publish.sh`. Pushing a clean checkout
+# WITHOUT rebuilding publishes a catalog whose overview assets 404, which
+# costs tiles.portolan-sdi.org the entire z0-z11 half of the seamless mosaic,
+# silently (see build/make_thumbnails.py's module docstring).
 *.pmtiles
 overview.tif
 
