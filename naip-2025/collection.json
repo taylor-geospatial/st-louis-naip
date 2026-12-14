@@ -10,7 +10,7 @@
   "id": "naip-2025",
   "title": "NAIP 2025, Illinois side of the St. Louis region (60 cm)",
   "updated": "2026-12-13T20:40:00Z",
-  "description": "The 2025 National Agriculture Imagery Program flight over the Illinois\nside of the St. Louis region \u2014 the Metro East \u2014 74 DOQQs at 60 cm ground sample\ndistance, 27.2 GiB of four-band (red, green, blue, near-infrared)\nCloud-Optimized GeoTIFFs in NAD83 / UTM zone 15N (EPSG:26915), flown 2025-07-23 to 2025-09-17.\n\n**Nothing is copied here.** Every item carries the same scene twice, from two\nindependent public hosts, and this collection stores neither:\n\n- `visual` \u2014 RGB, YCbCr JPEG, from the\n  [nthh/naip](https://source.coop/nthh/naip) mirror on Source Cooperative.\n  Full 60 cm resolution. **Read this one unless you need otherwise.**\n- `data` \u2014 RGB + near-infrared, DEFLATE, lossless, from the\n  [Planetary Computer](https://planetarycomputer.microsoft.com/dataset/naip).\n\nBoth are real COGs with overview levels, anonymously readable, answering HTTP\nrange requests and sending `Access-Control-Allow-Origin: *` \u2014 no token, and no\nneed for this catalog to stand in the middle. What this collection adds is the\nregional selection, the measured sizes and checksums, and the metadata.\n\nIllinois flies NAIP at 60 cm, half the detail of the 30 cm Missouri delivery in\n[naip-2024](../naip-2024/collection.json), and a year later. The two together\ncover the region with no gaps. See [AGENTS.md](AGENTS.md) for how to read a\nwindow.\n\nNAIP is US public domain. Credit USDA FSA.",
+  "description": "The 2025 National Agriculture Imagery Program flight over the Illinois\nside of the St. Louis region \u2014 the Metro East \u2014 74 DOQQs at 60 cm ground sample\ndistance, 27.2 GiB of four-band (red, green, blue, near-infrared)\nCloud-Optimized GeoTIFFs, flown 2025-07-23 to 2025-09-17. The region straddles the UTM zone\n15N/16N boundary, so these scenes are **not all in one CRS**: most are NAD83 /\nUTM zone 15N (EPSG:26915) and 11 are NAD83 / UTM zone 16N (EPSG:26916) \u2014 see\n`summaries.proj:code`, and read each item's own `proj:code` rather than\nassuming the collection has a single projection.\n\n**Nothing is copied here.** Every item carries the same scene twice, from two\nindependent public hosts, and this collection stores neither:\n\n- `visual` \u2014 RGB, YCbCr JPEG, from the\n  [nthh/naip](https://source.coop/nthh/naip) mirror on Source Cooperative.\n  Full 60 cm resolution. **Read this one unless you need otherwise.**\n- `data` \u2014 RGB + near-infrared, DEFLATE, lossless, from the\n  [Planetary Computer](https://planetarycomputer.microsoft.com/dataset/naip).\n\nBoth are real COGs with overview levels, anonymously readable, answering HTTP\nrange requests and sending `Access-Control-Allow-Origin: *` \u2014 no token, and no\nneed for this catalog to stand in the middle. What this collection adds is the\nregional selection, the measured sizes and checksums, and the metadata.\n\nIllinois flies NAIP at 60 cm, half the detail of the 30 cm Missouri delivery in\n[naip-2024](../naip-2024/collection.json), and a year later. The two together\ncover the region with no gaps. See [AGENTS.md](AGENTS.md) for how to read a\nwindow.\n\nNAIP is US public domain. Credit USDA FSA.",
   "keywords": [
     "NAIP",
     "aerial",
@@ -668,8 +668,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 1131615,
-      "file:checksum": "122001c512a7d284e9080d32160eefa2a97a948c65a98f2a606b07688b91f778e6b6"
+      "file:size": 659305,
+      "file:checksum": "1220c4e1e8221f050ff915b911c05bd8f461db9e4e177c18d861844b6f65c1846e9c"
     },
     "overview": {
       "href": "./overview.tif",

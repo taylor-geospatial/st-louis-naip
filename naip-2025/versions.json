@@ -58,12 +58,12 @@
     },
     {
       "version": "1.0.3",
-      "created": "2026-12-14T13:56:02.039450Z",
+      "created": "2026-12-14T14:18:52.914872Z",
       "breaking": false,
       "assets": {
         "naip-2025/thumbnail.png": {
-          "sha256": "01c512a7d284e9080d32160eefa2a97a948c65a98f2a606b07688b91f778e6b6",
-          "size_bytes": 1131615,
+          "sha256": "c4e1e8221f050ff915b911c05bd8f461db9e4e177c18d861844b6f65c1846e9c",
+          "size_bytes": 659305,
           "href": "naip-2025/thumbnail.png"
         },
         "naip-2025/overview.tif": {
@@ -78,7 +78,6 @@
         }
       },
       "changes": [
-        "naip-2025/items.parquet",
         "naip-2025/overview.tif",
         "naip-2025/thumbnail.png"
       ],

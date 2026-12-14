@@ -34,13 +34,31 @@ reproduce the file:checksum recorded by the old cache-driven run.
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 from datetime import UTC, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.environ.get("STL_NAIP_CACHE", ROOT + "-cache")
-GEO_BIN = "/u/cholmes/micromamba/envs/geo/bin"
+
+# Whichever GDAL is on PATH, not a hardcoded prefix: the module docstring
+# promises a clean checkout can rebuild these assets, and a path into one
+# person's micromamba tree does not keep that promise. Override with
+# STL_NAIP_GDAL_BIN when the GDAL you want is not the first on PATH.
+_gdalwarp = shutil.which("gdalwarp")
+GEO_BIN = os.environ.get("STL_NAIP_GDAL_BIN") or (
+    os.path.dirname(_gdalwarp) if _gdalwarp else ""
+)
+if not GEO_BIN:
+    sys.exit(
+        "no gdalwarp on PATH: activate an environment that provides GDAL, or set "
+        "STL_NAIP_GDAL_BIN to the directory holding gdalwarp/gdal_translate"
+    )
+# PROJ's own data ships beside the binaries; `{CACHE}/projdata` comes first so a
+# build that has fetched the NOAA NADCON5 grids uses them (see
+# .portolan/metadata.yaml). A missing entry in this search path is ignored.
+_proj_share = os.path.join(os.path.dirname(GEO_BIN), "share", "proj")
 ENV = dict(
     os.environ,
     PATH=GEO_BIN + os.pathsep + os.environ.get("PATH", ""),
@@ -49,13 +67,55 @@ ENV = dict(
     GDAL_HTTP_MAX_RETRY="5",
     GDAL_HTTP_RETRY_DELAY="3",
     VSI_CACHE="TRUE",
-    PROJ_DATA=f"{CACHE}/projdata:/u/cholmes/micromamba/envs/geo/share/proj",
+    PROJ_DATA=os.pathsep.join((f"{CACHE}/projdata", _proj_share)),
 )
 OVERVIEW_RES = 10.0  # metres; whole region is ~70 km, so ~7000 px across
+# The browser card is 3:2 (portolan-thumbnails: TARGET_ASPECT 1.5).
+THUMB_W, THUMB_H = 1200, 800
+TARGET_ASPECT = THUMB_W / THUMB_H
 
 
 def run(cmd):
     subprocess.run(cmd, check=True, env=ENV)
+
+
+def frame_3x2(path):
+    """``-projwin`` corners for ``path``'s own extent WIDENED to exactly 3:2.
+
+    The portolan-thumbnails convention frames a thumbnail by reshaping the
+    window, never by stretching pixels: "Rewriting the bbox reframes the map.
+    It keeps the aspect ratio of every feature." Both of these collections are
+    taller than they are wide (naip-2024 is 8402 x 9844 at 10 m, so 0.85:1), so
+    resizing the raw extent straight to 1200x800 stretched them east-west by
+    about 1.76x -- every DOQQ, road and river in the card came out visibly
+    squashed.
+
+    The short axis grows and the long axis is left alone, so the whole
+    collection stays in frame; the growth here is 1.76x, inside the
+    convention's own MAX_CONTEXT of 2.5, and the data still fills ~57% of the
+    width, above its 0.4 floor. Cropping to 3:2 instead would have cut ~43% of
+    the north-south extent out of a thumbnail whose job is to show the
+    collection's whole footprint. GDAL pads the grown margins with zeroes.
+    """
+    out = subprocess.run(
+        ["gdalinfo", "-json", path], check=True, capture_output=True, env=ENV, text=True
+    )
+    info = json.loads(out.stdout)
+    gt, (width, height) = info["geoTransform"], info["size"]
+    minx, maxy = gt[0], gt[3]
+    maxx, miny = minx + gt[1] * width, maxy + gt[5] * height
+    span_x, span_y = maxx - minx, maxy - miny
+    centre_x, centre_y = (minx + maxx) / 2.0, (miny + maxy) / 2.0
+    if span_x / span_y < TARGET_ASPECT:
+        span_x = span_y * TARGET_ASPECT
+    else:
+        span_y = span_x / TARGET_ASPECT
+    return (
+        centre_x - span_x / 2.0,
+        centre_y + span_y / 2.0,
+        centre_x + span_x / 2.0,
+        centre_y - span_y / 2.0,
+    )
 
 
 def multihash(path):
@@ -106,7 +166,10 @@ def main():
 
         thumb = os.path.join(cdir, "thumbnail.png")
         print(f"[{cid}] thumbnail ...", flush=True)
-        run(["gdal_translate", "-q", "-of", "PNG", "-outsize", "1200", "800",
+        ulx, uly, lrx, lry = frame_3x2(ov)
+        run(["gdal_translate", "-q", "-of", "PNG",
+             "-projwin", f"{ulx:.3f}", f"{uly:.3f}", f"{lrx:.3f}", f"{lry:.3f}",
+             "-outsize", str(THUMB_W), str(THUMB_H),
              "-r", "average", ov, thumb])
         for junk in (thumb + ".aux.xml",):
             if os.path.exists(junk):
@@ -193,17 +256,18 @@ def write_versions(cid, cdir, assets):
         prior = json.load(open(vpath))
 
     prior_assets = prior["versions"][-1]["assets"] if prior["versions"] else {}
+    # Compare by HREF, not by key. portolan's own writer keyed these by bare
+    # filename ("items.parquet") while recording the root-relative path in
+    # `href`; make_basemap_collection.write_versions keys by that path, and push
+    # accepts either (portolan_cli.sync.push._load_versioned_asset_paths adds
+    # both the key and the href). Looking a full href up in a bare-keyed prior
+    # entry misses every time, which on the first run after this change reported
+    # every asset as changed -- items.parquet included, with a sha256 identical
+    # to the version before it -- and reported the re-keyed entry as dropped.
+    prior_by_href = {a.get("href", key): a for key, a in prior_assets.items()}
     changed = sorted(href for href, a in current.items()
-                     if prior_assets.get(href, {}).get("sha256") != a["sha256"])
-    # A prior entry counts as dropped only when the FILE it names is gone, not
-    # when only its key spelling changed. portolan's own writer keyed these by
-    # bare filename ("items.parquet") while recording the root-relative path in
-    # `href`; make_basemap_collection.write_versions keys by that path, and
-    # push accepts either (portolan_cli.sync.push._load_versioned_asset_paths
-    # adds both the key and the href). Comparing keys alone would report the
-    # re-keyed items.parquet as a deletion on the first run after this change.
-    prior_hrefs = {a.get("href", key) for key, a in prior_assets.items()}
-    dropped = sorted(href for href in prior_hrefs if href not in current)
+                     if prior_by_href.get(href, {}).get("sha256") != a["sha256"])
+    dropped = sorted(href for href in prior_by_href if href not in current)
     if not changed and not dropped and prior["versions"]:
         print(f"[{cid}] versions.json: unchanged, still at "
               f"{prior['current_version']}")

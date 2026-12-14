@@ -9,10 +9,8 @@ the Portolan Data Storage requirements as they stand.
 Structure follows the usgs-3dep-13 precedent: collection.json carries item links
 and item_assets, and each item lives in its own directory.
 """
-import hashlib
 import json
 import os
-import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Bulk inputs (the upstream item dump, the measured sizes, the PROJ grids) live
@@ -117,7 +115,11 @@ NAIP is US public domain. Credit USDA FSA.""",
     "2025": """The 2025 National Agriculture Imagery Program flight over the Illinois
 side of the St. Louis region — the Metro East — {n} DOQQs at 60 cm ground sample
 distance, {gb:.1f} GiB of four-band (red, green, blue, near-infrared)
-Cloud-Optimized GeoTIFFs in NAD83 / UTM zone 15N (EPSG:26915), flown {dates}.
+Cloud-Optimized GeoTIFFs, flown {dates}. The region straddles the UTM zone
+15N/16N boundary, so these scenes are **not all in one CRS**: most are NAD83 /
+UTM zone 15N (EPSG:26915) and 11 are NAD83 / UTM zone 16N (EPSG:26916) — see
+`summaries.proj:code`, and read each item's own `proj:code` rather than
+assuming the collection has a single projection.
 
 **Nothing is copied here.** Every item carries the same scene twice, from two
 independent public hosts, and this collection stores neither:
